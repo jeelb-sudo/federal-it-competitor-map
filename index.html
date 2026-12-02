@@ -1,0 +1,1082 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Federal IT Competitor Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one centred column; header, sticky-free filter block, key numbers, then three tabs of cards. */
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e1e5ec; --line-strong:#c9cfda;
+  --ink:#161b26; --ink-2:#4a5364; --ink-3:#7a8394;
+  --accent:#1e3a8a; --accent-soft:#e3e9f8; --on-accent:#ffffff;
+  --seat:#b4bac6;
+  --good:#17743f; --good-soft:#e2f3e8; --bad:#b93a2c; --bad-soft:#fae6e3;
+  --amber:#b4730e; --amber-soft:#fbf1dc; --pill-dark:#1b2233; --pill-dark-ink:#ffffff;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e121b; --card:#161c29; --line:#283043; --line-strong:#3a445b;
+  --ink:#e8ebf2; --ink-2:#b3bbcb; --ink-3:#8590a5;
+  --accent:#86a6f7; --accent-soft:#1f2b4a; --on-accent:#0e121b;
+  --seat:#56607a;
+  --good:#5fcb8c; --good-soft:#153223; --bad:#f08b7d; --bad-soft:#3a1c18;
+  --amber:#e6b052; --amber-soft:#3a2c12; --pill-dark:#e8ebf2; --pill-dark-ink:#0e121b;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0e121b; --card:#161c29; --line:#283043; --line-strong:#3a445b;
+  --ink:#e8ebf2; --ink-2:#b3bbcb; --ink-3:#8590a5;
+  --accent:#86a6f7; --accent-soft:#1f2b4a; --on-accent:#0e121b;
+  --seat:#56607a;
+  --good:#5fcb8c; --good-soft:#153223; --bad:#f08b7d; --bad-soft:#3a1c18;
+  --amber:#e6b052; --amber-soft:#3a2c12; --pill-dark:#e8ebf2; --pill-dark-ink:#0e121b;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:0;text-wrap:balance}
+.sub{color:var(--ink-2);margin:8px 0 0;max-width:86ch}
+.lede{font-family:var(--serif);font-size:18px;line-height:1.45;margin:14px 0 0;max-width:80ch}
+.hint{color:var(--ink-3);font-size:12.5px;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.card-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+/* filters */
+.filters{display:flex;flex-direction:column;gap:14px}
+.frow{display:flex;flex-direction:column;gap:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill-btn{border:1px solid var(--line-strong);background:var(--card);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.pill-btn .n{color:var(--ink-3);margin-left:5px;font-variant-numeric:tabular-nums;font-size:12px}
+.pill-btn:hover{border-color:var(--ink-2)}
+.pill-btn.on{background:var(--pill-dark);border-color:var(--pill-dark);color:var(--pill-dark-ink)}
+.pill-btn.on .n{color:inherit;opacity:.75}
+.pill-btn.zero{opacity:.45}
+.btn{border:1px solid var(--line-strong);background:var(--card);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--ink-2)} .btn:disabled{opacity:.45;cursor:default}
+.link-btn{border:0;background:none;padding:0;color:var(--ink-2);cursor:pointer;font-size:13px}
+.link-btn:hover{color:var(--ink)}
+/* key numbers */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.kpi .v{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .k{color:var(--ink-2);font-size:13px;margin-top:4px}
+/* tabs */
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:none;padding:10px 0;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--ink-2);font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls input[type=search],.controls select{border:1px solid var(--line-strong);background:var(--card);border-radius:6px;padding:7px 10px;min-width:0;max-width:100%}
+.controls input[type=search]{width:240px}
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nw{white-space:nowrap}
+td.wide{min-width:260px} td.mid{min-width:170px}
+tr.co{cursor:pointer} tr.co:hover>td{background:var(--accent-soft)}
+tr.co.open>td{background:var(--accent-soft)}
+.chev{display:inline-block;width:1.1em;color:var(--ink-3)}
+tr.detail>td{background:var(--bg);padding:0}
+.dwrap{position:sticky;left:0;box-sizing:border-box;width:var(--regw,100%);max-width:var(--regw,100%);padding:16px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--ink-2);font-size:13px}
+.pager .btns{display:flex;gap:8px}
+.empty{padding:28px 12px;text-align:center;color:var(--ink-3)}
+/* pills */
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.pill.ren{background:var(--good-soft);color:var(--good)} .pill.one{background:var(--bad-soft);color:var(--bad)}
+.pill.large{border-color:var(--amber);color:var(--amber)} .pill.small{border-color:var(--good);color:var(--good)}
+.pill.nv,.pill.plain{border-color:var(--line-strong);color:var(--ink-2)}
+.pill.act{background:var(--accent-soft);color:var(--accent)}
+/* company detail cards */
+.dline{font-weight:600;margin-bottom:12px}
+.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.win{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:6px;padding:11px 13px;display:flex;flex-direction:column;gap:3px;font-size:13px;min-width:0}
+.win.one{border-left-color:var(--bad)}
+.win .t{font-weight:600;overflow-wrap:anywhere}
+.win .m{color:var(--ink-2)}
+/* company analysis */
+.subtabs{display:inline-flex;gap:4px;border:1px solid var(--line-strong);border-radius:8px;padding:3px;background:var(--card);margin-bottom:14px}
+.subtab{border:0;background:none;border-radius:6px;padding:5px 14px;font-size:13px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.subtab.on{background:var(--pill-dark);color:var(--pill-dark-ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.acard.full{grid-column:1 / -1}
+.acard h3{font-family:var(--serif);font-size:16px;font-weight:600;margin:0}
+.acard .hint{margin:2px 0 0}
+.nextend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.nextend li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.nextend .d{font-weight:600;white-space:nowrap} .nextend .v{color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* bar charts (HTML rows driven by d3) */
+.bars{display:flex;flex-direction:column;gap:7px}
+.brow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;border-radius:4px;padding:2px 4px}
+.brow.click{cursor:pointer} .brow.click:hover{background:var(--accent-soft)}
+.brow.sel{background:var(--accent-soft);font-weight:600}
+.brow .bl{overflow-wrap:anywhere}
+.brow .track{height:18px;display:flex;min-width:0}
+.brow .seg{height:100%;background:var(--accent);min-width:1px}
+.brow .seg.seat{background:var(--seat)}
+.brow .seg:first-child{border-radius:3px 0 0 3px} .brow .seg:last-child{border-radius:0 3px 3px 0} .brow .seg:only-child{border-radius:3px}
+.brow .end{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+@media (max-width:560px){ .brow{grid-template-columns:minmax(0,1fr) auto} .brow .bl{grid-column:1 / -1} }
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.vchart svg{display:block;width:100%;height:auto}
+.vchart text{fill:var(--ink-2);font-size:11px;font-family:var(--sans)}
+.vchart .bar{fill:var(--accent)} .vchart .bar.seat{fill:var(--seat)} .vchart .axis{stroke:var(--line-strong)} .vchart .grid{stroke:var(--line)}
+/* heatmap */
+.heat td,.heat th{text-align:center;padding:7px 8px}
+.heat td:first-child,.heat th:first-child{text-align:left;white-space:nowrap;font-weight:500}
+.heat td.cell{font-variant-numeric:tabular-nums;cursor:default}
+.heat td.hot{color:var(--on-accent)}
+.heat td.tot{font-weight:600}
+/* small business grid */
+.sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.sb{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;min-width:0}
+.sb .t{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.sb .big{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.sb .m{color:var(--ink-2)} .sb b{font-weight:600}
+.sb .tags{display:flex;flex-wrap:wrap;gap:6px}
+.center{display:flex;justify-content:center;margin-top:16px}
+details.holders{border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:12.5px}
+details.holders>summary{cursor:pointer;padding:7px 10px;font-weight:500;color:var(--accent)}
+details.holders .hl{max-height:260px;overflow:auto;border-top:1px solid var(--line);padding:4px 10px 8px}
+details.holders .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);align-items:baseline}
+details.holders .hrow:last-child{border-bottom:0}
+details.holders .hrow span:first-child{overflow-wrap:anywhere}
+details.holders .amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+details.holders .hnote{color:var(--ink-3);padding:6px 0 2px}
+/* footer */
+details.foot{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 20px}
+details.foot summary{cursor:pointer;font-weight:600}
+details.foot ul{margin:12px 0 4px;padding-left:20px;color:var(--ink-2);max-width:90ch}
+details.foot li{margin-bottom:6px}
+#tip{position:fixed;z-index:50;max-width:300px;background:var(--pill-dark);color:var(--pill-dark-ink);border-radius:6px;padding:8px 10px;font-size:12.5px;line-height:1.4;pointer-events:none;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.rgrid{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;margin-top:10px;font-size:13.5px}
+.rrow{display:contents} .rk{color:var(--ink-3);font-weight:500;padding-top:2px} .rv{line-height:1.5} .rrow.take .rv{color:var(--accent)}
+.srcs{margin-top:12px;font-size:12.5px;color:var(--ink-3)} .srcs ul{margin:6px 0 0;padding-left:18px} .srcs li{word-break:break-all}
+@media (max-width:720px){.rgrid{grid-template-columns:1fr}.rk{margin-top:8px}}
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap} th.sortable:hover{color:var(--accent)} th.sorted{color:var(--accent)}
+th .arrow{font-size:10px;color:var(--ink-3);margin-left:2px} th.sorted .arrow{color:var(--accent)}
+tr.cfrow th{padding:3px 6px 8px;font-weight:400;text-transform:none;letter-spacing:0}
+.cf{width:100%;min-width:72px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:12px}
+.cf::placeholder{color:var(--ink-3)}
+.clearf{font-size:12px;color:var(--ink-3);margin-left:8px}
+</style>
+
+
+<div class="wrap">
+  <div id="loading" class="card" style="padding:14px 18px">Loading contracts from the local database…</div>
+  <header>
+    <h1>Federal IT Competitor Map</h1>
+    <p class="sub">Consultadd Public Services · Federal IT services and managed-services contracts of $1M and up, awarded FY2010 to today · Source: USAspending.gov (FPDS), pulled live into this local app · Includes a CAPS competitor map: firms that started from zero two years ago</p>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="card filters" aria-label="Filters">
+    <div class="frow"><span class="label">Department served</span><div class="pills" id="pills-dept"></div></div>
+    <div class="frow"><span class="label">Service area</span><div class="pills" id="pills-svc"></div></div>
+    <div><button class="btn" id="reset" type="button">Reset filters</button></div>
+  </section>
+
+  <section>
+    <button class="link-btn" id="kpi-toggle" type="button" aria-expanded="true">▾ Hide key numbers</button>
+    <div class="kpis" id="kpis" style="margin-top:10px"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" type="button" data-tab="competitors" role="tab">Competitors</button>
+    <button class="tab" type="button" data-tab="services" role="tab">Service areas</button>
+    <button class="tab" type="button" data-tab="small" role="tab">Small business</button>
+    <button class="tab" type="button" data-tab="caps" role="tab">CAPS competitor map &amp; Strategy</button>
+    <button class="tab" type="button" data-tab="fed" role="tab">Federal in action</button>
+  </nav>
+
+  <div class="panel" id="tab-competitors">
+    <section class="card" id="register-card">
+      <div class="card-head">
+        <div><h2>Competitor register</h2><p class="hint">Click a company to see every contract it holds in this view.</p></div>
+        <div class="controls">
+          <input type="search" id="co-search" placeholder="Find a company" aria-label="Find a company">
+          <select id="co-role" aria-label="Role">
+            <option value="all">All roles</option>
+            <option value="large">Teaming targets (large primes)</option>
+            <option value="small">Direct small-business competitors</option>
+            <option value="nv">Not verified</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll"><table id="register"></table></div>
+      <div class="pager" id="register-pager"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Who wins most often</h2><p class="hint">Top 15 companies by award positions. Click a bar to open that company above.</p></div>
+        <div class="legend"><span><i style="background:var(--seat)"></i>Seat on multi-award</span><span><i style="background:var(--accent)"></i>Single award</span></div>
+      </div>
+      <div class="bars" id="chart-top"></div>
+    </section>
+  </div>
+
+  <div class="panel" id="tab-services" hidden>
+    <div class="two">
+      <section class="card">
+        <div class="card-head"><div><h2>Contracts by service area</h2><p class="hint">Click a bar to filter the whole page to that area; click again to clear.</p></div></div>
+        <div class="bars" id="chart-svc"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h2>Where the money actually went</h2><p class="hint">Obligations = money actually committed, not ceilings.</p></div></div>
+        <div class="bars" id="chart-money"></div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="card-head"><div><h2>Which departments buy what</h2><p class="hint" id="heat-hint"></p></div>
+        <select id="heat-metric" aria-label="Measure"><option value="n">Number of contracts</option><option value="v">Contract value (ceilings)</option><option value="o">Money committed</option></select></div>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2 id="exp-title">When these contracts end</h2><p class="hint" id="exp-hint">Active contracts by the year they are due to end.</p></div>
+        <button class="btn" id="exp-toggle" type="button">Show contracts awarded by year</button></div>
+      <div class="vchart" id="chart-exp"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Contract register</h2><p class="hint" id="ct-hint"></p></div>
+        <button class="btn" id="csv" type="button">Export this view (CSV)</button>
+      </div>
+      <div class="scroll"><table id="contracts"></table></div>
+      <div class="pager" id="contracts-pager"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Recompete watch</h2><p class="hint">Renewable contracts that end within 24 months, plus vehicles on the CAPS watch list.</p></div></div>
+      <div class="scroll"><table id="recompete"></table></div>
+      <div class="pager" id="recompete-pager"></div>
+    </section>
+  </div>
+
+  <div class="panel" id="tab-small" hidden>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Small business</h2><p class="hint" id="sb-intro"></p></div>
+        <div class="controls">
+          <select id="sb-type" aria-label="Type">
+            <option value="all">All</option>
+            <option value="set">Set aside for small firms</option>
+            <option value="won">Won by a small firm</option>
+            <option value="8a">8(a)</option>
+            <option value="sdvosb">SDVOSB</option>
+            <option value="hubzone">HUBZone</option>
+            <option value="wosb">WOSB</option>
+          </select>
+          <select id="sb-sort" aria-label="Sort">
+            <option value="value">Sort by value</option>
+            <option value="end">Sort by end date</option>
+            <option value="award">Sort by award date</option>
+          </select>
+        </div>
+      </div>
+      <div class="sbgrid" id="sbgrid"></div>
+      <div class="center" id="sb-more"></div>
+    </section>
+  </div>
+
+  <div class="panel" id="tab-caps" hidden>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Companies that were where CAPS is now</h2>
+          <p class="hint">Small firms with <b>no federal IT contract on record</b> before their first $1M+ win in the window below, ranked by what they have won since. A GSA Schedule or GWAC award is treated as a vehicle on-ramp, not as the entry win. Uses the full dataset (the department and service-area pills above do not apply here). Click a company for its journey; the top 30 of the default window carry a researched journey report.</p></div>
+        <div class="controls">
+          <select id="caps-win" aria-label="First win window">
+            <option value="2023,2025">First win in 2023–2024 (CAPS, two years back)</option>
+            <option value="2024,2026">First win in 2024–2025</option>
+            <option value="2022,2024">First win in 2022–2023</option>
+            <option value="2021,2023">First win in 2021–2022</option>
+            <option value="2019,2021">First win in 2019–2020</option>
+          </select>
+          <select id="caps-entry" aria-label="Entry route">
+            <option value="all">Any entry route</option>
+            <option value="setaside">Entered through a set-aside</option>
+            <option value="8a">Entered through 8(a)</option>
+            <option value="sdvosb">Entered through SDVOSB</option>
+            <option value="open">Entered in open competition</option>
+            <option value="sole">Entered sole-source</option>
+          </select>
+          <button class="btn" id="caps-csv" type="button">Export cohort (CSV)</button>
+        </div>
+      </div>
+      <p class="lede" id="caps-lede" style="font-size:16px"></p>
+      <div class="scroll"><table id="caps"></table></div>
+      <div class="pager" id="caps-pager"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Strategy: how this cohort got in</h2><p class="hint" id="caps-strat-hint">Patterns across every company in the cohort (not just the top 30).</p></div></div>
+      <div class="agrid">
+        <section class="acard"><div><h3>Route of the first win</h3><p class="hint">Set-aside or competition type on the entry contract.</p></div><div class="bars" id="caps-route"></div></section>
+        <section class="acard"><div><h3>Where they got in</h3><p class="hint" id="caps-dept-hint"></p></div>
+          <select id="caps-dept-mode" aria-label="Measure" style="margin:6px 0 8px"><option value="rate">Likelihood: entries as a share of all the department's awards in the window</option><option value="count">Raw count of entries</option></select>
+          <div class="bars" id="caps-dept"></div></section>
+        <section class="acard"><div><h3>What the entry contract was</h3><p class="hint">Award type of the first win.</p></div><div class="bars" id="caps-type"></div></section>
+        <section class="acard"><div><h3>Service area of the first win</h3><p class="hint">What the entry work was.</p></div><div class="bars" id="caps-svc"></div></section>
+      </div>
+      <section class="acard full" style="margin-top:14px"><div class="card-head"><div><h3>Entry contracts: department × service area</h3><p class="hint">Where and in what work the cohort's first wins happened. Darker means more.</p></div>
+        <select id="caps-heat-metric" aria-label="Measure"><option value="n">Number of entry contracts</option><option value="v">Value of entry contracts (ceilings)</option><option value="o">Money committed on entry contracts</option></select></div>
+        <div class="scroll"><table class="heat" id="caps-heat"></table></div></section>
+      <ul id="caps-facts" style="margin:16px 0 0;padding-left:20px;line-height:1.55"></ul>
+    </section>
+  </div>
+
+  <div class="panel" id="tab-fed" hidden>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Federal in action: whom to contact</h2>
+          <p class="hint" id="fed-hint">Official, published points of contact per agency: small-business offices (OSDBU), contracting offices, CIO/program offices and SBIR/innovation offices, with how to engage, relevant vehicles and on-ramp status. Names change often; each record carries the date it was verified and its sources. Priority reflects the CAPS entry analysis.</p></div>
+        <div class="controls">
+          <select id="fed-pri" aria-label="Priority"><option value="all">All agencies</option><option value="1">Priority 1 only</option><option value="12">Priority 1–2</option><option value="123">Priority 1–3</option></select>
+          <button class="btn" id="fed-csv" type="button">Export contacts (CSV)</button>
+        </div>
+      </div>
+      <div class="scroll"><table id="fed"></table></div>
+      <div class="pager" id="fed-pager"></div>
+    </section>
+  </div>
+
+  <details class="foot">
+    <summary>How this was built, and its limits</summary>
+    <ul id="method"></ul>
+  </details>
+</div>
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+function boot(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var J=function(id){return window.__DATA[id.replace('data-','')]};
+var ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return ESC[m]})}
+var META=J('data-meta'),RC=J('data-contracts'),RA=J('data-awards'),WATCH=J('data-watch');
+var NOW=META.now_t,HAS_D3=typeof d3!=='undefined',PAGE=25;
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function tLabel(t){if(t==null)return '—';var y=Math.floor(t+1e-6),m=Math.min(11,Math.round((t-y)*12));return MON[m]+' '+y}
+function nfmt(n){return Number(n).toLocaleString('en-US')}
+function money(v){
+  if(v==null)return 'No cap';
+  if(v>=1e9)return '$'+(v/1e9).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'B';
+  if(v>=1e6)return '$'+Math.round(v/1e6).toLocaleString('en-US')+'M';
+  if(v>=1e3)return '$'+Math.round(v/1e3)+'K';
+  return '$'+Math.round(v);
+}
+/* ---------- hydrate ---------- */
+var C=RC.r.map(function(row,idx){
+  var o={idx:idx,seats:[]};RC.k.forEach(function(k,i){o[k]=row[i]});
+  o.renewal=o.renewal?'Renewable':'One-time';
+  o.active=/^active/i.test(o.status||'');
+  o.award_label=o.award_label||tLabel(o.award_t);
+  o.expiry_label=o.expiry_label||tLabel(o.expiry_t);
+  o.ceiling_label=o.ceiling_label||money(o.ceiling_usd);
+  o.url=/^http/.test(o.u||'')?o.u:'https://www.usaspending.gov/award/'+o.u;
+  o.isSB=o.small_business!=='Unrestricted';
+  return o;
+});
+var SINGLE_IDV=new Set(C.filter(function(c){return c.awardees===1&&c.source==='USAspending'&&c.award_type!=='Task order'&&c.award_type!=='Definitive contract'}).map(function(c){return c.id}));
+var ROLE={L:'Teaming target (large prime)',S:'Direct small-business competitor',N:'Not verified'};
+var A=RA.map(function(r){
+  var c=C[r[0]];
+  var a={c:c,company:r[1],sz:r[2],size:r[3],multi:r[4]===1,award_t:r[5],award_label:r[9]||tLabel(r[5]),
+          expiry_label:r[10]||tLabel(r[6]),value_usd:r[7],set_aside:r[8],url:r[11]?'https://www.usaspending.gov/award/'+r[11]:c.url,obl:r[12]||0,earned:r[13]||0,own:!!r[11],expiry_t:r[6]!=null?r[6]:c.expiry_t,active:r[6]!=null?r[6]>=NOW:c.active,dc:!!(c.parent_id&&SINGLE_IDV.has(c.parent_id))};
+  c.seats.push(a);return a;
+});
+/* expandable list of every holder on a shared vehicle: own USAspending link and money committed to each */
+function holdersBlock(c){
+  if(c.seats.length<2)return '';
+  return '<details class="holders" data-ci="'+c.idx+'"><summary>Show all '+nfmt(c.seats.length)+' holders, with links and money committed to each</summary><div class="hl"></div></details>';
+}
+function fillHolders(d){
+  var c=C[+d.getAttribute('data-ci')],box=d.querySelector('.hl');if(!c||box.getAttribute('data-done'))return;
+  var seats=c.seats.slice().sort(function(a,b){return b.earned-a.earned||a.company.localeCompare(b.company)});
+  var paid=seats.filter(function(a){return a.earned>0}).length;
+  box.innerHTML='<div class="hnote">'+nfmt(paid)+' of '+nfmt(seats.length)+' holders have had money committed. Each name opens that company\'s own record on USAspending.</div>'+
+    seats.map(function(a){
+      return '<div class="hrow"><span>'+(a.own?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.company)+'</a>':esc(a.company)+' <span style="color:var(--ink-3)">(from CAPS research)</span>')+
+        '</span><span class="amt">'+(a.own?(a.earned>0?money(a.earned):'$0'):'—')+'</span></div>'}).join('');
+  box.setAttribute('data-done','1');
+}
+document.addEventListener('toggle',function(ev){var d=ev.target;if(d&&d.classList&&d.classList.contains('holders')&&d.open)fillHolders(d)},true);
+/* ---------- state + hash ---------- */
+var S={tab:'competitors',depts:new Set(),svcs:new Set(),q:'',role:'all',regAll:false,regPage:0,open:null,
+       coTab:'analysis',ctPage:0,rcPage:0,sbType:'all',sbSort:'value',sbShown:30,kpiOpen:true,expMode:'end',heatMetric:'n',capsDeptMode:'rate',capsHeatMetric:'n',capsWin:[2023,2025],capsEntry:'all',capsPage:0,capsOpen:null,capsAll:false,fedPri:'all',fedPage:0,fedOpen:null};
+var TABS=['competitors','services','small','caps','fed'];
+function readHash(){
+  var h=(location.hash||'').replace(/^#/,'');S.depts=new Set();S.svcs=new Set();
+  h.split('&').forEach(function(p){
+    var i=p.indexOf('=');if(i<0)return;var k=p.slice(0,i),v=p.slice(i+1);
+    var list=v.split(',').filter(Boolean).map(function(x){try{return decodeURIComponent(x)}catch(e){return x}});
+    if(k==='tab'&&TABS.indexOf(v)>=0)S.tab=v;
+    if(k==='depts')S.depts=new Set(list);
+    if(k==='svcs')S.svcs=new Set(list);
+  });
+}
+var lastHash='';
+function writeHash(){
+  var parts=['tab='+S.tab];
+  if(S.depts.size)parts.push('depts='+Array.from(S.depts).map(encodeURIComponent).join(','));
+  if(S.svcs.size)parts.push('svcs='+Array.from(S.svcs).map(encodeURIComponent).join(','));
+  lastHash='#'+parts.join('&');
+  try{history.replaceState(null,'',lastHash)}catch(e){try{location.hash=lastHash}catch(e2){}}
+}
+/* ---------- filtering + aggregation ---------- */
+var FC=[],FA=[],COS=[],COMAP={};
+function passD(c){return !S.depts.size||S.depts.has(c.department)}
+function passS(c){return !S.svcs.size||S.svcs.has(c.service_area)}
+function compute(){
+  FC=C.filter(function(c){return passD(c)&&passS(c)});
+  var set=new Set(FC);
+  FA=A.filter(function(a){return set.has(a.c)});
+  COMAP={};
+  FA.forEach(function(a){
+    var o=COMAP[a.company]||(COMAP[a.company]={name:a.company,pos:0,ren:0,one:0,singles:0,sval:0,depts:new Set(),first:1e9,last:-1,L:0,S:0,N:0,awards:[]});
+    o.pos++;o.awards.push(a);o[a.sz]++;
+    if(a.c.renewal==='Renewable')o.ren++;else o.one++;
+    if(!a.multi){o.singles++;if(!a.dc)o.sval+=(a.value_usd||0)}
+    o.depts.add(a.c.department);
+    if(a.award_t!=null){if(a.award_t<o.first){o.first=a.award_t;o.firstL=a.award_label}if(a.award_t>o.last){o.last=a.award_t;o.lastL=a.award_label}}
+  });
+  COS=Object.keys(COMAP).map(function(k){var o=COMAP[k];o.role=(o.L>0&&o.L>=o.S)?'large':(o.S>0?'small':'nv');return o});
+  COS.sort(function(a,b){return b.pos-a.pos||b.sval-a.sval||a.name.localeCompare(b.name)});
+}
+var ROLE_LABEL={large:'Teaming target (large prime)',small:'Direct small-business competitor',nv:'Not verified'};
+function rolePill(r){return '<span class="pill '+r+'">'+ROLE_LABEL[r]+'</span>'}
+function renPill(c){return '<span class="pill '+(c.renewal==='Renewable'?'ren':'one')+'">'+c.renewal+'</span>'}
+function emptyMsg(){
+  if(S.depts.size&&S.svcs.size)return 'No contracts match the selected departments and service areas.';
+  if(S.depts.size)return 'No contracts in the selected departments.';
+  if(S.svcs.size)return 'No contracts in the selected service areas.';
+  return 'No contracts to show.';
+}
+/* ---------- header, pills, key numbers ---------- */
+function renderLede(){
+  var sb=FC.filter(function(c){return c.isSB}).length,top=COS[0];
+  $('#lede').textContent=!FC.length?emptyMsg():
+    'This view covers '+nfmt(FC.length)+' contracts. '+(top?top.name+' holds the most award positions ('+nfmt(top.pos)+'), and ':'')+
+    nfmt(sb)+' contracts were set aside for, or won by, small firms.';
+}
+function pillRow(el,key,all,counts,sel){
+  var names=all.slice().sort(function(a,b){return (counts[b]||0)-(counts[a]||0)||a.localeCompare(b)});
+  var h='<button type="button" class="pill-btn'+(sel.size?'':' on')+'" data-k="'+key+'" data-v="">All</button>';
+  names.forEach(function(n){
+    var ct=counts[n]||0;
+    h+='<button type="button" class="pill-btn'+(sel.has(n)?' on':'')+(ct?'':' zero')+'" data-k="'+key+'" data-v="'+esc(n)+'">'+esc(n)+'<span class="n">'+nfmt(ct)+'</span></button>';
+  });
+  el.innerHTML=h;
+}
+var ALL_D=Array.from(new Set(C.map(function(c){return c.department}))),ALL_S=Array.from(new Set(C.map(function(c){return c.service_area})));
+function renderPills(){
+  var dc={},sc={};
+  C.forEach(function(c){if(passS(c))dc[c.department]=(dc[c.department]||0)+1;if(passD(c))sc[c.service_area]=(sc[c.service_area]||0)+1});
+  pillRow($('#pills-dept'),'d',ALL_D,dc,S.depts);pillRow($('#pills-svc'),'s',ALL_S,sc,S.svcs);
+}
+function soon(c){return c.active&&c.renewal==='Renewable'&&c.expiry_t!=null&&c.expiry_t>=NOW&&c.expiry_t<=NOW+2}
+function renderKPIs(){
+  var sv=0;FA.forEach(function(a){if(!a.multi&&!a.dc)sv+=(a.value_usd||0)});
+  var items=[[nfmt(FC.length),'Contracts tracked'],[nfmt(COS.length),'Companies named as winners'],[nfmt(FA.length),'Award positions (seats + single awards)'],
+             [money(sv),'Value of single-award wins'],[nfmt(FC.filter(soon).length),'Renewable contracts expiring in next 24 months']];
+  $('#kpis').innerHTML=items.map(function(i){return '<div class="kpi"><div class="v">'+i[0]+'</div><div class="k">'+i[1]+'</div></div>'}).join('');
+  $('#kpis').hidden=!S.kpiOpen;
+  $('#kpi-toggle').textContent=S.kpiOpen?'▾ Hide key numbers':'▸ Show key numbers';
+  $('#kpi-toggle').setAttribute('aria-expanded',S.kpiOpen);
+}
+/* ---------- column sort + filter (all three registers) ---------- */
+var SORT={reg:{k:null,d:1},ct:{k:'ceiling_usd',d:-1},rc:{k:'t',d:1}},COLF={reg:{},ct:{},rc:{}},lastFocus=null;
+function parseNum(x){var m=String(x).trim().replace(/[$,\s]/g,'').match(/^(\d*\.?\d+)([kmb])?$/i);if(!m)return null;var n=parseFloat(m[1]),u=(m[2]||'').toLowerCase();return n*(u==='k'?1e3:u==='m'?1e6:u==='b'?1e9:1)}
+function matchCell(v,q,num){
+  q=(q||'').trim();if(!q)return true;
+  if(num){var m=q.match(/^(>=|<=|>|<|=)?\s*([^-]+?)(?:\s*-\s*(.+))?$/);
+    if(m&&parseNum(m[2])!=null){var a=parseNum(m[2]),b=m[3]!=null?parseNum(m[3]):null,x=v==null?-1:+v;
+      if(b!=null)return x>=a&&x<=b;var op=m[1]||'>=';return op==='>='?x>=a:op==='<='?x<=a:op==='>'?x>a:op==='<'?x<a:x===a}}
+  return String(v==null?'':v).toLowerCase().indexOf(q.toLowerCase())>=0;
+}
+function applyCols(list,tbl,cols){
+  var f=COLF[tbl],so=SORT[tbl];
+  cols.forEach(function(c){if(f[c.k])list=list.filter(function(r){return matchCell(c.fv?c.fv(r):r[c.k],f[c.k],c.num)})});
+  if(so.k){var c=cols.filter(function(x){return x.k===so.k})[0]||{},g=c.sv||c.fv||function(r){return r[so.k]};
+    list=list.slice().sort(function(a,b){var x=g(a),y=g(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
+      return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*so.d})}
+  return list;
+}
+function thead(tbl,cols){
+  var so=SORT[tbl],f=COLF[tbl],any=cols.some(function(c){return f[c.k]});
+  return '<thead><tr>'+cols.map(function(c){return '<th class="sortable'+(c.cls?' '+c.cls:'')+(so.k===c.k?' sorted':'')+'" data-sort="'+c.k+'" data-tbl="'+tbl+'" title="Click to sort">'+esc(c.l)+'<span class="arrow">'+(so.k===c.k?(so.d>0?'▲':'▼'):'⇅')+'</span></th>'}).join('')+'</tr>'+
+    '<tr class="cfrow">'+cols.map(function(c,i){
+      var h;
+      if(c.opts)h='<select class="cf" data-f="'+c.k+'" data-tbl="'+tbl+'" aria-label="Filter '+esc(c.l)+'"><option value="">All</option>'+c.opts.map(function(o){return '<option'+(f[c.k]===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+      else h='<input class="cf" data-f="'+c.k+'" data-tbl="'+tbl+'" value="'+esc(f[c.k]||'')+'" placeholder="'+(c.num?'e.g. >=50M':c.date?'e.g. 2027':'filter')+'" aria-label="Filter '+esc(c.l)+'">';
+      if(i===cols.length-1&&any)h+='<a href="#" class="clearf" data-clearf="'+tbl+'">clear</a>';
+      return '<th>'+h+'</th>'}).join('')+'</tr></thead>';
+}
+function rerenderTbl(tbl){if(tbl==='reg'){S.regPage=0;S.open=null;renderRegister()}else if(tbl==='ct'){S.ctPage=0;renderContracts()}else if(tbl==='caps'){S.capsPage=0;S.capsOpen=null;renderCaps()}else if(tbl==='fed'){S.fedPage=0;S.fedOpen=null;renderFed()}else{S.rcPage=0;renderRecompete()}
+  if(lastFocus){var el=document.querySelector('.cf[data-tbl="'+lastFocus.t+'"][data-f="'+lastFocus.f+'"]');if(el&&el.tagName==='INPUT'){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}}
+var cfTimer;
+document.addEventListener('input',function(ev){var el=ev.target;if(!el.classList||!el.classList.contains('cf')||el.tagName!=='INPUT')return;
+  var t=el.getAttribute('data-tbl');COLF[t][el.getAttribute('data-f')]=el.value;lastFocus={t:t,f:el.getAttribute('data-f')};clearTimeout(cfTimer);cfTimer=setTimeout(function(){rerenderTbl(t)},220)});
+document.addEventListener('change',function(ev){var el=ev.target;if(!el.classList||!el.classList.contains('cf')||el.tagName!=='SELECT')return;
+  var t=el.getAttribute('data-tbl');COLF[t][el.getAttribute('data-f')]=el.value;lastFocus=null;rerenderTbl(t)});
+/* ---------- pager ---------- */
+function pager(el,page,total,per,key,extra){
+  var pages=Math.max(1,Math.ceil(total/per));
+  if(total<=per&&!extra){el.innerHTML=total?'<span>'+nfmt(total)+' rows</span>':'';return}
+  el.innerHTML='<span>'+(total?nfmt(page*per+1)+'–'+nfmt(Math.min(total,(page+1)*per))+' of '+nfmt(total):'')+'</span><span class="btns">'+(extra||'')+
+    '<button class="btn" type="button" data-pg="'+key+'" data-d="-1"'+(page<=0?' disabled':'')+'>← Prev</button>'+
+    '<button class="btn" type="button" data-pg="'+key+'" data-d="1"'+(page>=pages-1?' disabled':'')+'>Next →</button></span>';
+}
+/* ---------- tab 1: register ---------- */
+var REG_COLS=[{k:'name',l:'Company'},{k:'role',l:'Role',fv:function(o){return ROLE_LABEL[o.role]},opts:[ROLE_LABEL.large,ROLE_LABEL.small,ROLE_LABEL.nv]},
+  {k:'pos',l:'Positions',num:1,cls:'num'},{k:'ren',l:'Renewable / one-time',num:1,cls:'num'},{k:'singles',l:'Single awards',num:1,cls:'num'},
+  {k:'sval',l:'Single-award value',num:1,cls:'num'},{k:'depts',l:'Departments',num:1,cls:'num',fv:function(o){return o.depts.size}},
+  {k:'first',l:'First win',date:1,fv:function(o){return o.firstL||''},sv:function(o){return o.first===1e9?null:o.first}},
+  {k:'last',l:'Latest win',date:1,fv:function(o){return o.lastL||''},sv:function(o){return o.last<0?null:o.last}}];
+function regList(){
+  var q=S.q.trim().toLowerCase();
+  return applyCols(COS.filter(function(o){return (S.role==='all'||o.role===S.role)&&(!q||o.name.toLowerCase().indexOf(q)>=0)}),'reg',REG_COLS);
+}
+function winCard(a){
+  var c=a.c,ren=c.renewal==='Renewable';
+  var val=a.multi?('Shared ceiling '+(c.ceiling_usd==null?'(no cap)':c.ceiling_label)):money(a.value_usd);
+  var how=[a.set_aside,c.competed].filter(Boolean).join(' / ')||'Not reported';
+  return '<div class="win'+(ren?'':' one')+'"><div>'+renPill(c)+'</div>'+
+    '<div class="t"><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(c.contract)+'</a> <span class="m">· '+esc(c.department)+'</span></div>'+
+    '<div class="m">'+esc(c.service_area)+' · '+(a.multi?'Seat on multi-award':'Single award')+' · '+esc(val)+'</div>'+
+    '<div class="m">Won '+esc(a.award_label)+' · Expires '+esc(a.expiry_label)+' · How: '+esc(how)+'</div>'+
+    (a.own?'<div class="m">Money committed so far: <b>'+(a.earned>0?money(a.earned):'$0')+'</b></div>':'')+
+    '<div class="m"><b>'+(ren?'Why renewable':'Why one-time')+':</b> '+esc(c.renewal_why)+'</div></div>';
+}
+function renderRegister(){
+  var list=regList(),tbl=$('#register'),pg=$('#register-pager');
+  if(!list.length){tbl.innerHTML=thead('reg',REG_COLS)+'<tbody><tr><td class="empty" colspan="9">'+(FA.length?'No company matches these filters.':emptyMsg())+'</td></tr></tbody>';pg.innerHTML='';return}
+  var start=S.regAll?S.regPage*PAGE:0,rows=list.slice(start,start+PAGE);
+  var h=thead('reg',REG_COLS)+'<tbody>';
+  rows.forEach(function(o){
+    var open=S.open===o.name;
+    h+='<tr class="co'+(open?' open':'')+'" data-co="'+esc(o.name)+'" tabindex="0"><td class="wide"><span class="chev">'+(open?'▾':'▸')+'</span><b>'+esc(o.name)+'</b></td><td class="nw">'+rolePill(o.role)+
+       '</td><td class="num">'+nfmt(o.pos)+'</td><td class="num">'+o.ren+' / '+o.one+'</td><td class="num">'+o.singles+'</td><td class="num">'+(o.singles?money(o.sval):'—')+
+       '</td><td class="num" data-tip="'+esc(Array.from(o.depts).sort().join(', '))+'">'+o.depts.size+'</td><td class="nw">'+esc(o.firstL||'—')+'</td><td class="nw">'+esc(o.lastL||'—')+'</td></tr>';
+    if(open){
+      var aw=o.awards.slice().sort(function(a,b){return (a.c.renewal==='Renewable'?0:1)-(b.c.renewal==='Renewable'?0:1)||(b.award_t||0)-(a.award_t||0)});
+      h+='<tr class="detail"><td colspan="9"><div class="dwrap"><div class="dline">'+esc(o.name)+': '+nfmt(o.pos)+' contract'+(o.pos===1?'':'s')+' won, '+o.ren+' renewable and '+o.one+' one-time</div>'+
+         '<div><div class="subtabs" role="tablist"><button type="button" class="subtab'+(S.coTab==='analysis'?' on':'')+'" data-cotab="analysis" role="tab">Analysis</button>'+
+         '<button type="button" class="subtab'+(S.coTab==='cards'?' on':'')+'" data-cotab="cards" role="tab">Contract cards ('+nfmt(o.pos)+')</button></div></div>'+
+         (S.coTab==='cards'?'<div class="wins">'+aw.map(winCard).join('')+'</div>':ANALYSIS_SHELL)+'</div></td></tr>';
+    }
+  });
+  tbl.innerHTML=h+'</tbody>';
+  tbl.parentNode.style.setProperty('--regw',tbl.parentNode.clientWidth+'px');
+  if(S.open&&S.coTab==='analysis'&&COMAP[S.open]&&$('#co-timeline'))renderCompanyAnalysis(COMAP[S.open]);
+  if(!S.regAll){
+    pg.innerHTML=list.length>PAGE?'<span>Top '+PAGE+' of '+nfmt(list.length)+'</span><span class="btns"><button class="btn" type="button" id="show-all">Show all '+nfmt(list.length)+' companies</button></span>':'<span>'+nfmt(list.length)+' companies</span>';
+  }else pager(pg,S.regPage,list.length,PAGE,'reg','<button class="btn" type="button" id="show-top">Back to top 25</button>');
+}
+var ANALYSIS_SHELL='<div class="agrid">'+
+  '<section class="acard"><div><h3>Wins over time</h3><p class="hint">Awards by the year they started.</p></div>'+
+    '<div class="legend"><span><i style="background:var(--seat)"></i>Seat on multi-award</span><span><i style="background:var(--accent)"></i>Single award</span></div><div class="vchart" id="co-timeline"></div></section>'+
+  '<section class="acard"><div><h3>When its contracts end</h3><p class="hint">Contracts still running, by the year they are due to end.</p></div>'+
+    '<div class="legend"><span><i style="background:var(--seat)"></i>Seat on multi-award</span><span><i style="background:var(--accent)"></i>Single award</span></div><div class="vchart" id="co-ending"></div><ul class="nextend" id="co-next"></ul></section>'+
+  '<section class="acard full"><div><h3>Where it works</h3><p class="hint">Award positions by department and service area. Darker means more.</p></div><div class="scroll"><table class="heat" id="co-heat"></table></div></section>'+
+  '<section class="acard full"><div><h3>Money committed by contract</h3><p class="hint" id="co-rev-hint"></p></div><div class="bars" id="co-revenue"></div></section></div>';
+function stackedYears(el,years,m,word,emptyText){
+  var tot=years.reduce(function(s,y){return s+m[y][0]+m[y][1]},0);
+  if(!tot){el.innerHTML='<div class="empty">'+emptyText+'</div>';return}
+  if(!HAS_D3){el.innerHTML='<div class="empty">Charts need an internet connection the first time (they load the D3 library).</div>';return}
+  var W=Math.max(300,el.clientWidth||520),H=210,mg={t:20,r:6,b:24,l:6};
+  var x=d3.scaleBand().domain(years).range([mg.l,W-mg.r]).padding(.25),
+      y=d3.scaleLinear().domain([0,d3.max(years,function(k){return m[k][0]+m[k][1]})]).nice().range([H-mg.b,mg.t]);
+  el.innerHTML='';
+  var svg=d3.select(el).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('role','img');
+  svg.selectAll('line.grid').data(y.ticks(3)).join('line').attr('class','grid').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',function(d){return y(d)}).attr('y2',function(d){return y(d)});
+  var tip=function(k){return k+': '+nfmt(m[k][0]+m[k][1])+' '+word+'\n'+m[k][1]+' single award'+(m[k][1]===1?'':'s')+', '+m[k][0]+' seat'+(m[k][0]===1?'':'s')+' on multi-award'};
+  svg.selectAll('rect.seat').data(years).join('rect').attr('class','bar seat').attr('x',function(k){return x(k)}).attr('width',x.bandwidth())
+    .attr('y',function(k){return y(m[k][0])}).attr('height',function(k){return y(0)-y(m[k][0])}).attr('data-tip',tip);
+  svg.selectAll('rect.single').data(years).join('rect').attr('class','bar single').attr('x',function(k){return x(k)}).attr('width',x.bandwidth())
+    .attr('y',function(k){return y(m[k][0]+m[k][1])}).attr('height',function(k){return y(m[k][0])-y(m[k][0]+m[k][1])}).attr('data-tip',tip);
+  svg.selectAll('text.v').data(years).join('text').attr('class','v').attr('text-anchor','middle').attr('x',function(k){return x(k)+x.bandwidth()/2})
+    .attr('y',function(k){return y(m[k][0]+m[k][1])-5}).text(function(k){var t=m[k][0]+m[k][1];return t?nfmt(t):''});
+  var step=x.step()<26?2:1,short=x.step()<44;
+  svg.selectAll('text.y').data(years).join('text').attr('class','y').attr('text-anchor','middle').attr('x',function(k){return x(k)+x.bandwidth()/2}).attr('y',H-7)
+    .text(function(k,i){return i%step?'':(short?"'"+String(k).slice(2):k)});
+  svg.append('line').attr('class','axis').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',y(0)).attr('y2',y(0));
+}
+function renderCompanyAnalysis(o){
+  var aw=o.awards,y0=Math.floor(NOW),i;
+  /* 1. wins over time */
+  var ys=aw.map(function(a){return a.award_t==null?null:Math.floor(a.award_t+1e-6)}).filter(function(v){return v!=null});
+  var years=[],m={};
+  if(ys.length){for(i=Math.min.apply(null,ys);i<=Math.max.apply(null,ys);i++){years.push(i);m[i]=[0,0]}}
+  aw.forEach(function(a){if(a.award_t!=null)m[Math.floor(a.award_t+1e-6)][a.multi?0:1]++});
+  stackedYears($('#co-timeline'),years,m,'wins','No award dates on record.');
+  /* 2. when contracts end */
+  var ey=[],em={};for(i=y0;i<=y0+10;i++){ey.push(i);em[i]=[0,0]}
+  var act=aw.filter(function(a){return a.active&&a.expiry_t!=null}).sort(function(a,b){return a.expiry_t-b.expiry_t});
+  act.forEach(function(a){var k=Math.floor(a.expiry_t+1e-6);if(k in em)em[k][a.multi?0:1]++});
+  stackedYears($('#co-ending'),ey,em,'contracts end','No contracts in this view are still running.');
+  $('#co-next').innerHTML=act.slice(0,5).map(function(a){
+    return '<li><span class="d">'+esc(a.expiry_label)+'</span><span><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.c.contract)+'</a> <span class="m" style="color:var(--ink-3)">· '+esc(a.c.department)+'</span></span><span class="v">'+
+      esc(a.multi?'Seat':money(a.value_usd))+'</span></li>'}).join('');
+  /* 3. department x service area */
+  var hm={},dt={},st={},max=0;
+  aw.forEach(function(a){var c=a.c,k=c.department+'|'+c.service_area,h=hm[k]||(hm[k]={n:0,v:0});h.n++;if(!a.multi&&!a.dc)h.v+=(a.value_usd||0);dt[c.department]=(dt[c.department]||0)+1;st[c.service_area]=(st[c.service_area]||0)+1});
+  Object.keys(hm).forEach(function(k){if(hm[k].n>max)max=hm[k].n});
+  var ds=Object.keys(dt).sort(function(a,b){return dt[b]-dt[a]}),ss=Object.keys(st).sort(function(a,b){return st[b]-st[a]});
+  var h='<thead><tr><th>Department</th>'+ss.map(function(s){return '<th data-tip="'+esc(s)+'">'+esc(SHORT[s]||s)+'</th>'}).join('')+'<th>Total</th></tr></thead><tbody>';
+  ds.forEach(function(d){
+    h+='<tr><td>'+esc(d)+'</td>'+ss.map(function(s){
+      var c=hm[d+'|'+s];if(!c)return '<td class="cell" style="color:var(--ink-3)">·</td>';
+      var p=Math.round(8+92*Math.sqrt(c.n/max));
+      return '<td class="cell'+(p>55?' hot':'')+'" style="background:color-mix(in srgb,var(--accent) '+p+'%,var(--card))" data-tip="'+esc(d+' · '+s+': '+nfmt(c.n)+' position'+(c.n===1?'':'s')+(c.v?', '+money(c.v)+' in single-award ceilings':''))+'">'+nfmt(c.n)+'</td>';
+    }).join('')+'<td class="tot">'+nfmt(dt[d])+'</td></tr>';
+  });
+  $('#co-heat').innerHTML=h+'</tbody>';
+  /* 4. money committed by contract */
+  var paid=aw.filter(function(a){return a.obl>0}).sort(function(a,b){return b.obl-a.obl}),tot=paid.reduce(function(s,a){return s+a.obl},0);
+  $('#co-rev-hint').textContent=paid.length?money(tot)+' committed so far across '+nfmt(paid.length)+' contract'+(paid.length===1?'':'s')+' in this view'+(paid.length>10?'; the 10 largest are shown':'')+
+    '. Obligations are the closest public measure of revenue. For a seat on a shared vehicle, this is every order placed with the company under it, less any order already listed here on its own.':
+    'No money is recorded against this company\'s awards in this view.';
+  if(!paid.length){$('#co-revenue').innerHTML='';return}
+  bars($('#co-revenue'),paid.slice(0,10).map(function(a){
+    return {label:a.c.contract,total:a.obl,end:money(a.obl),segs:[{v:a.obl}],
+      tip:a.c.contract+'\n'+a.c.department+' · '+a.c.service_area+'\n'+money(a.obl)+' committed'+(a.multi?' through its seat on this vehicle':' of a '+money(a.value_usd)+' ceiling')+'\nWon '+a.award_label+' · Ends '+a.expiry_label}}));
+}
+function openCompany(name){
+  S.q='';S.role='all';$('#co-search').value='';$('#co-role').value='all';
+  var idx=COS.findIndex(function(o){return o.name===name});if(idx<0)return;
+  if(idx>=PAGE){S.regAll=true;S.regPage=Math.floor(idx/PAGE)}else if(S.regAll)S.regPage=0;
+  S.open=name;S.coTab='analysis';renderRegister();
+  var row=Array.prototype.find.call(document.querySelectorAll('#register tr.co'),function(r){return r.getAttribute('data-co')===name});
+  if(row)row.scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ---------- bar charts ---------- */
+function bars(el,rows,opt){
+  opt=opt||{};
+  if(!rows.length){el.innerHTML='<div class="empty">'+emptyMsg()+'</div>';return}
+  if(!HAS_D3){el.innerHTML='<div class="empty">Charts need an internet connection the first time (they load the D3 library).</div>';return}
+  var max=d3.max(rows,function(d){return d.total})||1,x=d3.scaleLinear().domain([0,max]).range([0,100]);
+  el.innerHTML='';
+  var r=d3.select(el).selectAll('div.brow').data(rows).join('div')
+    .attr('class',function(d){return 'brow'+(opt.click?' click':'')+(d.sel?' sel':'')})
+    .attr('data-tip',function(d){return d.tip||null}).attr('tabindex',opt.click?0:null);
+  r.append('div').attr('class','bl').text(function(d){return d.label});
+  var t=r.append('div').attr('class','track');
+  t.selectAll('div.seg').data(function(d){return d.segs.filter(function(s){return s.v>0})}).join('div')
+    .attr('class',function(s){return 'seg'+(s.cls?' '+s.cls:'')}).style('width',function(s){return x(s.v)+'%'});
+  r.append('div').attr('class','end').text(function(d){return d.end});
+  if(opt.click){r.on('click',function(ev,d){opt.click(d)}).on('keydown',function(ev,d){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();opt.click(d)}})}
+}
+function renderTop(){
+  var rows=COS.slice(0,15).map(function(o){
+    var seats=o.pos-o.singles;
+    return {label:o.name,total:o.pos,end:nfmt(o.pos),name:o.name,segs:[{v:seats,cls:'seat'},{v:o.singles}],
+      tip:o.name+'\n'+ROLE_LABEL[o.role]+'\nPositions: '+nfmt(o.pos)+'\nSingle awards: '+o.singles+'\nSingle-award value: '+(o.singles?money(o.sval):'—')+'\nDepartments: '+o.depts.size};
+  });
+  bars($('#chart-top'),rows,{click:function(d){openCompany(d.name)}});
+}
+function bySvc(){
+  var m={};FC.forEach(function(c){var o=m[c.service_area]||(m[c.service_area]={name:c.service_area,n:0,ceil:0,obl:0});o.n++;o.ceil+=(c.ceiling_usd||0);o.obl+=(c.obligated_usd||0)});
+  return Object.keys(m).map(function(k){return m[k]});
+}
+function renderSvc(){
+  var d=bySvc();
+  bars($('#chart-svc'),d.slice().sort(function(a,b){return b.n-a.n}).map(function(o){
+    return {label:o.name,total:o.n,end:nfmt(o.n)+' · '+money(o.ceil)+' ceiling',segs:[{v:o.n}],sel:S.svcs.size===1&&S.svcs.has(o.name),name:o.name,
+            tip:o.name+'\n'+nfmt(o.n)+' contracts\n'+money(o.ceil)+' combined ceiling'}}),
+    {click:function(d){if(S.svcs.size===1&&S.svcs.has(d.name))S.svcs=new Set();else S.svcs=new Set([d.name]);filtersChanged()}});
+  bars($('#chart-money'),d.filter(function(o){return o.obl>0}).sort(function(a,b){return b.obl-a.obl}).map(function(o){
+    return {label:o.name,total:o.obl,end:money(o.obl),segs:[{v:o.obl}],tip:o.name+'\n'+money(o.obl)+' obligated across '+nfmt(o.n)+' contracts'}}));
+}
+var SHORT={'App development & modernization':'App dev','Cloud & data center':'Cloud','Enterprise IT & managed services':'Enterprise IT','End-user & desktop support':'End-user',
+  'Network & telecom':'Network','Cybersecurity':'Cyber','IT consulting & program support':'Consulting','Data, analytics & AI':'Data & AI','ERP & financial systems':'ERP & finance',
+  'Health IT':'Health IT','IT products + services catalog':'IT products','Other':'Other'};
+var METRIC={n:{l:'contracts',fmt:nfmt},v:{l:'in ceilings',fmt:money},o:{l:'committed',fmt:money}};
+/* generic department x service-area cross table. items: array; getD/getS: keys; add: function(acc,item) adds n,v,o */
+function heat(tbl,items,getD,getS,add,metric,emptyText){
+  if(!items.length){tbl.innerHTML='<tr><td class="empty">'+emptyText+'</td></tr>';return}
+  var m={},dt={},st={},max=0,M=METRIC[metric];
+  items.forEach(function(it){var d=getD(it),sa=getS(it),k=d+'|'+sa,o=m[k]||(m[k]={n:0,v:0,o:0});add(o,it);var D=dt[d]||(dt[d]={n:0,v:0,o:0}),Sx=st[sa]||(st[sa]={n:0,v:0,o:0});add(D,it);add(Sx,it)});
+  Object.keys(m).forEach(function(k){if(m[k][metric]>max)max=m[k][metric]});
+  var ds=Object.keys(dt).sort(function(a,b){return dt[b][metric]-dt[a][metric]}),ss=Object.keys(st).sort(function(a,b){return st[b][metric]-st[a][metric]});
+  var h='<thead><tr><th>Department</th>'+ss.map(function(x){return '<th data-tip="'+esc(x)+'">'+esc(SHORT[x]||x)+'</th>'}).join('')+'<th>Total</th></tr></thead><tbody>';
+  ds.forEach(function(d){
+    h+='<tr><td>'+esc(d)+'</td>'+ss.map(function(sa){
+      var o=m[d+'|'+sa];if(!o||!o[metric])return '<td class="cell" style="color:var(--ink-3)">·</td>';
+      var p=Math.round(8+92*Math.sqrt(o[metric]/(max||1)));
+      return '<td class="cell'+(p>55?' hot':'')+'" style="background:color-mix(in srgb,var(--accent) '+p+'%,var(--card))" data-tip="'+esc(d+' · '+sa+': '+nfmt(o.n)+' contracts, '+money(o.v)+' in ceilings, '+money(o.o)+' committed')+'">'+M.fmt(o[metric])+'</td>';
+    }).join('')+'<td class="tot">'+M.fmt(dt[d][metric])+'</td></tr>';
+  });
+  h+='<tr><td class="tot">Total</td>'+ss.map(function(sa){return '<td class="tot">'+M.fmt(st[sa][metric])+'</td>'}).join('')+'<td class="tot"></td></tr>';
+  tbl.innerHTML=h+'</tbody>';
+}
+function addC(o,c){o.n++;o.v+=(c.ceiling_usd||0);o.o+=(c.obligated_usd||0)}
+function renderHeat(){
+  heat($('#heat'),FC,function(c){return c.department},function(c){return c.service_area},addC,S.heatMetric,emptyMsg());
+  $('#heat-hint').textContent='Number of contracts, combined ceiling or money committed, by department and service area. Darker means more.';
+}
+function renderExp(){
+  var el=$('#chart-exp'),y0=Math.floor(NOW),ys=[],m={},award=S.expMode==='award';
+  $('#exp-title').textContent=award?'Contracts awarded by year':'When these contracts end';
+  $('#exp-hint').textContent=award?'Contracts in view by the year they started (FY2010 to today).':'Active contracts by the year they are due to end.';
+  $('#exp-toggle').textContent=award?'Show when contracts end':'Show contracts awarded by year';
+  if(award){for(var y=2009;y<=y0;y++){ys.push(y);m[y]=0}FC.forEach(function(c){if(c.award_t!=null){var y=Math.floor(c.award_t+1e-6);if(y in m)m[y]++}})}
+  else{for(var y=y0;y<=y0+10;y++){ys.push(y);m[y]=0}FC.forEach(function(c){if(c.active&&c.expiry_t!=null){var y=Math.floor(c.expiry_t+1e-6);if(y in m)m[y]++}})}
+  var tot=ys.reduce(function(s,y){return s+m[y]},0),word=award?' contracts awarded':' active contracts end';
+  if(!tot){el.innerHTML='<div class="empty">'+(FC.length?(award?'No award dates in view.':'No active contracts end in the next ten years.'):emptyMsg())+'</div>';return}
+  if(!HAS_D3){el.innerHTML='<div class="empty">Charts need an internet connection the first time (they load the D3 library).</div>';return}
+  var W=Math.max(320,el.clientWidth||700),H=250,mg={t:22,r:8,b:26,l:8};
+  var x=d3.scaleBand().domain(ys).range([mg.l,W-mg.r]).padding(.28),yy=d3.scaleLinear().domain([0,d3.max(ys,function(y){return m[y]})]).nice().range([H-mg.b,mg.t]);
+  el.innerHTML='';
+  var svg=d3.select(el).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('role','img').attr('aria-label','Active contracts by expiry year');
+  svg.selectAll('line.grid').data(yy.ticks(4)).join('line').attr('class','grid').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',function(d){return yy(d)}).attr('y2',function(d){return yy(d)});
+  svg.selectAll('rect').data(ys).join('rect').attr('class','bar').attr('x',function(d){return x(d)}).attr('width',x.bandwidth()).attr('rx',2)
+    .attr('y',function(d){return yy(m[d])}).attr('height',function(d){return yy(0)-yy(m[d])}).attr('data-tip',function(d){return d+': '+nfmt(m[d])+word});
+  svg.selectAll('text.v').data(ys).join('text').attr('class','v').attr('text-anchor','middle').attr('x',function(d){return x(d)+x.bandwidth()/2}).attr('y',function(d){return yy(m[d])-5}).text(function(d){return m[d]?nfmt(m[d]):''});
+  svg.selectAll('text.y').data(ys).join('text').attr('class','y').attr('text-anchor','middle').attr('x',function(d){return x(d)+x.bandwidth()/2}).attr('y',H-8).text(function(d){return W<480?"'"+String(d).slice(2):d});
+  svg.append('line').attr('class','axis').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',yy(0)).attr('y2',yy(0));
+}
+/* ---------- contract register + recompete ---------- */
+var CT_COLS=[{k:'contract',l:'Contract'},{k:'department',l:'Department',opts:ALL_D.slice().sort()},{k:'service_area',l:'Service area',opts:ALL_S.slice().sort()},
+  {k:'ceiling_usd',l:'Value',num:1,cls:'num'},{k:'award_t',l:'Awarded',date:1,fv:function(c){return c.award_label}},{k:'expiry_t',l:'Expires',date:1,fv:function(c){return c.expiry_label}},
+  {k:'awardees',l:'Holders',num:1},{k:'renewal',l:'Renewal',opts:['Renewable','One-time']},{k:'status',l:'Status',opts:['Active','Completed'],fv:function(c){return c.active?'Active':'Completed'}}];
+function ctSorted(){return applyCols(FC,'ct',CT_COLS)}
+function renderContracts(){
+  var tbl=$('#contracts'),list=ctSorted();
+  $('#ct-hint').textContent=nfmt(list.length)+' contracts in view'+(list.length!==FC.length?' (of '+nfmt(FC.length)+' after column filters)':'')+'. Click a column to sort; type in the row below the headers to filter.';
+  if(!list.length){tbl.innerHTML=thead('ct',CT_COLS)+'<tbody><tr><td class="empty" colspan="9">'+(FC.length?'No contracts match these column filters.':emptyMsg())+'</td></tr></tbody>';$('#contracts-pager').innerHTML='';return}
+  var h=thead('ct',CT_COLS)+'<tbody>';
+  list.slice(S.ctPage*PAGE,(S.ctPage+1)*PAGE).forEach(function(c){
+    h+='<tr><td class="wide" data-tip="'+esc(c.summary)+'"><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.contract)+'</a><div class="hint">'+esc(c.award_type)+(c.incumbent?' · '+esc(c.incumbent):'')+(c.link_note?' · '+esc(c.link_note):'')+'</div>'+holdersBlock(c)+'</td><td class="nw">'+esc(c.department)+'</td><td class="mid">'+esc(c.service_area)+
+       '</td><td class="num">'+esc(c.ceiling_label)+'</td><td class="nw">'+esc(c.award_label)+'</td><td class="nw">'+esc(c.expiry_label)+'</td><td class="nw">'+esc(c.awardees_label)+'</td><td>'+renPill(c)+'</td><td class="nw">'+(c.active?'Active':'Completed')+'</td></tr>';
+  });
+  tbl.innerHTML=h+'</tbody>';pager($('#contracts-pager'),S.ctPage,list.length,PAGE,'ct');
+}
+function rcList(){
+  var rows=FC.filter(soon).map(function(c){return {t:c.expiry_t,v:c.ceiling_usd,name:c.contract,url:c.url,dept:c.department,val:c.ceiling_label,ends:c.expiry_label,inc:c.incumbent||c.awardees_label,note:c.renewal_why,old:false}});
+  WATCH.forEach(function(w){if(S.depts.size&&!S.depts.has(w.department))return;
+    rows.push({t:w.ends_t,v:null,name:w.vehicle,url:w.source_url,dept:w.department,val:w.ceiling_label,ends:w.ends,inc:w.agency,note:(w.note||'')+(w.replacement?' Replacement: '+w.replacement+'.':''),old:/pending/i.test(w.ends||'')?'Upcoming vehicle':'CAPS watch list'})});
+  return applyCols(rows,'rc',RC_COLS);
+}
+var RC_COLS=[{k:'name',l:'Contract / vehicle'},{k:'dept',l:'Department',opts:ALL_D.slice().sort()},{k:'v',l:'Value',num:1,cls:'num'},
+  {k:'t',l:'Ends',date:1,fv:function(r){return r.ends}},{k:'inc',l:'Incumbent'},{k:'note',l:'Note'}];
+function renderRecompete(){
+  var tbl=$('#recompete'),list=rcList();
+  if(!list.length){tbl.innerHTML=thead('rc',RC_COLS)+'<tbody><tr><td class="empty" colspan="6">No renewable contracts match here.</td></tr></tbody>';$('#recompete-pager').innerHTML='';return}
+  var h=thead('rc',RC_COLS)+'<tbody>';
+  list.slice(S.rcPage*PAGE,(S.rcPage+1)*PAGE).forEach(function(r){
+    h+='<tr><td class="wide"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>'+(r.old?' <span class="pill plain">'+r.old+'</span>':'')+'</td><td class="nw">'+esc(r.dept)+'</td><td class="num">'+esc(r.val)+'</td><td class="nw">'+esc(r.ends)+'</td><td>'+esc(r.inc)+'</td><td class="wide">'+esc(r.note)+'</td></tr>';
+  });
+  tbl.innerHTML=h+'</tbody>';pager($('#recompete-pager'),S.rcPage,list.length,PAGE,'rc');
+}
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+  var cols=['id','parent_id','contract','agency','department','award_type','ceiling_usd','obligated_usd','award_label','expiry_label','service_area','set_aside','small_business','awardees_label','incumbent','offers','competed','status','renewal','renewal_why','summary','url','source'];
+  var lines=[cols.join(',')].concat(ctSorted().map(function(c){return cols.map(function(k){return csvCell(c[k])}).join(',')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='federal_it_contracts_filtered.csv';
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* ---------- tab 3: small business ---------- */
+function sbList(){
+  var t=S.sbType,re={'8a':/8\(a\)/i,sdvosb:/SDVOSB|service-disabled/i,hubzone:/HUBZone/i,wosb:/WOSB|women/i}[t];
+  var l=FC.filter(function(c){
+    if(!c.isSB)return false;
+    if(t==='all')return true;
+    if(t==='won')return c.small_business==='Small-firm winner';
+    if(t==='set')return c.small_business!=='Small-firm winner';
+    return re.test(c.set_aside||'');
+  });
+  var f=S.sbSort==='value'?function(a,b){return (b.ceiling_usd||0)-(a.ceiling_usd||0)}:S.sbSort==='end'?function(a,b){return (a.expiry_t||9e9)-(b.expiry_t||9e9)}:function(a,b){return (b.award_t||0)-(a.award_t||0)};
+  return l.sort(f);
+}
+function renderSB(){
+  var all=FC.filter(function(c){return c.isSB}).length,list=sbList(),g=$('#sbgrid');
+  $('#sb-intro').textContent=nfmt(all)+' of the '+nfmt(FC.length)+' contracts in view were set aside for small firms or won by a small firm.';
+  if(!list.length){g.innerHTML='<div class="empty">'+(FC.length?'No small-business contracts match this choice.':emptyMsg())+'</div>';$('#sb-more').innerHTML='';return}
+  g.innerHTML=list.slice(0,S.sbShown).map(function(c){
+    var ren=c.renewal==='Renewable';
+    return '<article class="sb"><div class="t">'+esc(c.contract)+'</div><div class="m">'+esc(c.department)+' · '+esc(c.agency)+'</div>'+
+      '<div class="tags"><span class="pill small">'+esc(c.small_business==='Small-firm winner'&&/Unrestricted/i.test(c.set_aside)?'Won by a small firm':c.set_aside)+'</span>'+renPill(c)+'</div>'+
+      '<div class="big">'+esc(c.ceiling_label)+'</div>'+
+      '<div class="m">Awarded '+esc(c.award_label)+' · Ends '+esc(c.expiry_label)+' · Offers received: '+esc(c.offers==null||c.offers===''?'not reported':c.offers)+'</div>'+
+      (c.earned_usd!=null?'<div><b>Money committed so far:</b> '+(c.earned_usd>0?money(c.earned_usd):'$0')+(c.seats.length>1?' across all holders':'')+'</div>':'')+
+      '<div><b>What it is:</b> '+esc(c.summary)+'</div><div><b>Set-aside:</b> '+esc(c.set_aside)+(c.incumbent?' · <b>'+(c.seats.length>1?'Holders':'Holder')+':</b> '+esc(c.seats.length>1?nfmt(c.seats.length):c.incumbent):'')+'</div>'+
+      '<div><b>'+(ren?'Why renewable':'Why one-time')+':</b> '+esc(c.renewal_why)+'</div><div><b>Status:</b> '+esc(c.status)+'</div>'+
+      holdersBlock(c)+
+      '<div><a href="'+esc(c.url)+'" target="_blank" rel="noopener">Source ↗</a>'+(c.link_note?' <span class="m">('+esc(c.link_note)+')</span>':'')+'</div></article>';
+  }).join('');
+  $('#sb-more').innerHTML=list.length>S.sbShown?'<button class="btn" type="button" id="sb-show-more">Show more ('+nfmt(list.length-S.sbShown)+' left)</button>':'';
+}
+/* ---------- tab 4: CAPS competitor map ---------- */
+function isRamp(a){return a.c.award_type==='Schedule'||a.c.award_type==='GWAC'}
+var CAPS_N=30,capsCache=null,RESEARCH={};(J('data-research')||[]).forEach(function(r){RESEARCH[r.name]=r});
+function researchBlock(r){
+  if(!r)return '';
+  var f=[['Background',r.background],['Certifications / status',r.certifications],['Previous work (before the first federal win)',r.previous_work],['Situation at entry',r.situation_at_entry],['How they executed after entry',r.how_they_executed],['What is different from CAPS',r.different_from_caps]];
+  return '<section class="acard full research"><div><h3>Journey report</h3><p class="hint">Researched from public sources; confidence: '+esc(r.confidence)+'. '+(r.website?'Website: <a href="'+esc(r.website)+'" target="_blank" rel="noopener">'+esc(r.domain||r.website)+'</a>':'Website: not found')+'</p></div>'+
+    '<div class="rgrid">'+(r.entry_model?'<div class="rrow"><div class="rk">Entry model</div><div class="rv"><b>'+esc(r.entry_model)+'</b></div></div>':'')+f.map(function(x){return '<div class="rrow"><div class="rk">'+x[0]+'</div><div class="rv">'+esc(x[1]||'not found')+'</div></div>'}).join('')+
+    '<div class="rrow take"><div class="rk">CAPS takeaway</div><div class="rv"><b>'+esc(r.caps_takeaway||'')+'</b></div></div></div>'+
+    (r.sources&&r.sources.length?'<details class="srcs"><summary>'+r.sources.length+' sources</summary><ul>'+r.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul></details>':'')+'</section>';
+}
+function entryRoute(a){
+  var sa=a.set_aside||'',cp=a.c.competed||'';
+  if(/8\(a\)/i.test(sa))return '8(a)'+(/sole/i.test(sa)||/sole/i.test(cp)?' sole source':'');
+  if(/SDVOSB|service-disabled/i.test(sa))return 'SDVOSB set-aside';
+  if(/HUBZone/i.test(sa))return 'HUBZone set-aside';
+  if(/WOSB|women/i.test(sa))return 'WOSB set-aside';
+  if(/Indian/i.test(sa))return 'Indian small business';
+  if(/small business/i.test(sa))return 'Small business set-aside';
+  if(/sole/i.test(cp))return 'Sole source (unrestricted)';
+  if(/Open competition/i.test(cp))return 'Open competition';
+  if(/limited pool|vehicle holders/i.test(cp))return 'Competed among a limited pool';
+  if(/simplified/i.test(cp))return cp;
+  if(/not open/i.test(cp))return 'Not open to competition';
+  return 'Not reported';
+}
+function capsCohort(){
+  if(capsCache&&capsCache.key===S.capsWin.join())return capsCache.list;
+  var m={};A.forEach(function(a){if(a.award_t==null)return;(m[a.company]||(m[a.company]=[])).push(a)});
+  var out=[];
+  Object.keys(m).forEach(function(k){
+    var all=m[k].slice().sort(function(a,b){return a.award_t-b.award_t});
+    /* a GSA Schedule or GWAC contract is a vehicle on-ramp, not work won: it is tracked separately and never counts as the entry */
+    var ramps=all.filter(isRamp),aw=all.filter(function(a){return !isRamp(a)});
+    if(!aw.length)return;
+    var f=aw[0];
+    if(f.sz!=='S'||f.award_t<S.capsWin[0]||f.award_t>=S.capsWin[1])return;
+    var o={name:k,awards:aw,ramps:ramps,ramp:ramps[0]||null,rampL:ramps[0]?ramps[0].award_label:'',first:f,firstL:f.award_label,firstDept:f.c.department,firstAgency:f.c.agency,route:entryRoute(f),
+           firstType:f.multi?'Seat on a multi-award vehicle':f.c.award_type,firstSvc:f.c.service_area,pos:aw.length,singles:0,sval:0,obl:0,seats:0,depts:new Set(),active:0};
+    aw.forEach(function(a){if(a.multi)o.seats++;else{o.singles++;if(!a.dc)o.sval+=(a.value_usd||0)}o.obl+=(a.earned||0);o.depts.add(a.c.department);if(a.active)o.active++});
+    o.last=aw[aw.length-1].award_t;o.lastL=aw[aw.length-1].award_label;
+    o.toSecond=aw[1]?Math.round((aw[1].award_t-f.award_t)*12):null;
+    o.sz=aw[aw.length-1].sz;
+    out.push(o);
+  });
+  out.sort(function(a,b){return b.pos-a.pos||b.obl-a.obl||b.sval-a.sval||a.name.localeCompare(b.name)});
+  out.forEach(function(o,i){o.rank=i+1});
+  capsCache={key:S.capsWin.join(),list:out};return out;
+}
+function capsEntryPass(o){
+  var e=S.capsEntry,r=o.route;
+  return e==='all'||(e==='setaside'&&/set-aside|8\(a\)|Indian/.test(r))||(e==='8a'&&/8\(a\)/.test(r))||(e==='sdvosb'&&/SDVOSB/.test(r))||(e==='open'&&/Open competition/.test(r))||(e==='sole'&&/sole/i.test(r));
+}
+var CAPS_COLS=[{k:'rank',l:'#',num:1,cls:'num'},{k:'name',l:'Company'},{k:'firstL',l:'First win',date:1,sv:function(o){return o.first.award_t}},
+  {k:'firstDept',l:'Entry dept'},{k:'route',l:'Entry route'},{k:'firstType',l:'Entry contract'},{k:'rampL',l:'GSA MAS / GWAC',date:1,sv:function(o){return o.ramp?o.ramp.award_t:null}},
+  {k:'pos',l:'Wins since',num:1,cls:'num'},{k:'sval',l:'Single-award value',num:1,cls:'num'},{k:'obl',l:'Money committed',num:1,cls:'num'},
+  {k:'depts',l:'Departments',num:1,cls:'num',fv:function(o){return o.depts.size}},{k:'seats',l:'Vehicle seats',num:1,cls:'num'},{k:'lastL',l:'Latest win',date:1,sv:function(o){return o.last}},
+  {k:'web',l:'Website',fv:function(o){var r=RESEARCH[o.name];return r?(r.domain||r.website||''):''}},{k:'model',l:'Entry model',fv:function(o){var r=RESEARCH[o.name];return r?(r.entry_model||''):''}},{k:'status_r',l:'Report',opts:['Researched','Not yet'],fv:function(o){return RESEARCH[o.name]?'Researched':'Not yet'}}];
+SORT.caps={k:null,d:1};COLF.caps={};
+function capsList(){return applyCols(capsCohort().filter(capsEntryPass),'caps',CAPS_COLS)}
+function monthsLabel(n){return n==null?'no second win yet':n<1?'within the same month':n+' month'+(n===1?'':'s')+' later'}
+function capsJourney(o){
+  var f=o.first,c=f.c;
+  var story=o.name+' won its first federal IT contract of $1M+ in '+o.firstL+': "'+c.contract+'" at '+c.agency+' ('+c.department+'), '+
+    (f.multi?'a seat on a multi-award vehicle':'a single award worth '+money(f.value_usd))+', obtained through '+o.route.toLowerCase()+
+    (c.competed&&!/sole|Open/.test(o.route)?' ('+c.competed.toLowerCase()+')':'')+(c.offers!=null&&c.offers!==''?', '+nfmt(c.offers)+' offers received':'')+'. '+
+    (o.ramp?' It '+(o.ramp.award_t<o.first.award_t?'already held':'later added')+' a '+o.ramp.c.award_type+' contract ('+o.ramp.c.contract+', '+o.rampL+').':' It holds no GSA Schedule or GWAC contract in this data.')+
+    ' Its second win came '+monthsLabel(o.toSecond)+'. Since entry it has reached '+nfmt(o.pos)+' award position'+(o.pos===1?'':'s')+' across '+o.depts.size+' department'+(o.depts.size===1?'':'s')+' ('+Array.from(o.depts).sort().join(', ')+'): '+
+    nfmt(o.singles)+' single award'+(o.singles===1?'':'s')+(o.singles?' worth '+money(o.sval)+' in ceilings':'')+' and '+nfmt(o.seats)+' vehicle seat'+(o.seats===1?'':'s')+'. '+
+    money(o.obl)+' has been committed to it so far; '+nfmt(o.active)+' of its contracts are still running. Latest win: '+o.lastL+'.';
+  var tl=o.awards.map(function(a){var cc=a.c;return '<li><span class="d">'+esc(a.award_label)+'</span><span><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(cc.contract)+'</a> <span class="m" style="color:var(--ink-3)">· '+esc(cc.agency)+' ('+esc(cc.department)+') · '+esc(cc.service_area)+' · '+esc(entryRoute(a))+(a.multi?' · seat on multi-award':'')+'</span></span><span class="v">'+esc(a.multi?'Seat':money(a.value_usd))+'</span></li>'}).join('');
+  var key='caps-notes:'+o.name,notes='';try{notes=localStorage.getItem(key)||''}catch(e){}
+  return '<div class="dwrap"><div class="dline">Journey so far (from USAspending)</div><p style="margin:6px 0 14px">'+esc(story)+'</p>'+
+    '<div class="agrid">'+researchBlock(RESEARCH[o.name])+'<section class="acard full"><div><h3>Every win, in order</h3></div><ul class="nextend">'+tl+'</ul></section>'+
+    '<section class="acard full"><div><h3>Your notes</h3><p class="hint">'+(RESEARCH[o.name]?'Anything to add or correct about this company. ':'Not yet researched: background · website · domain · previous work · situation at entry · what was different from CAPS. ')+'Notes typed here are kept in this browser.</p></div>'+
+    '<textarea class="caps-notes" data-co="'+esc(o.name)+'" rows="5" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="Background:\nWebsite:\nDomain:\nPrevious work:\nSituation at entry:\nDifferent from CAPS:">'+esc(notes)+'</textarea></section></div></div>';
+}
+function renderCaps(){
+  var all=capsCohort(),list=capsList(),tbl=$('#caps'),pg=$('#caps-pager');
+  var winL=$('#caps-win').options[$('#caps-win').selectedIndex].text.replace(/ \(.*\)/,'');
+  $('#caps-lede').textContent=nfmt(all.length)+' small firms had their first $1M+ federal IT win in '+winL.replace('First win in ','')+' with nothing on record before it'+(list.length!==all.length?'; '+nfmt(list.length)+' match the current route filter':'')+'. The top '+Math.min(CAPS_N,list.length)+' by wins since are listed first.';
+  if(!list.length){tbl.innerHTML=thead('caps',CAPS_COLS)+'<tbody><tr><td class="empty" colspan="16">No companies match.</td></tr></tbody>';pg.innerHTML='';renderCapsStrategy(all);return}
+  var start=S.capsAll?S.capsPage*PAGE:0,rows=list.slice(start,start+(S.capsAll?PAGE:CAPS_N));
+  var h=thead('caps',CAPS_COLS)+'<tbody>';
+  rows.forEach(function(o){
+    var open=S.capsOpen===o.name;
+    h+='<tr class="co'+(open?' open':'')+'" data-caps="'+esc(o.name)+'" tabindex="0"><td class="num">'+o.rank+'</td><td class="wide"><span class="chev">'+(open?'▾':'▸')+'</span><b>'+esc(o.name)+'</b></td><td class="nw">'+esc(o.firstL)+'</td><td class="nw" data-tip="'+esc(o.firstAgency)+'">'+esc(o.firstDept)+'</td><td class="nw">'+esc(o.route)+'</td><td class="nw">'+esc(o.firstType)+'</td><td class="nw">'+(o.ramp?esc(o.rampL)+(o.ramp.award_t<o.first.award_t?' (before)':' (after)'):'—')+'</td>'+
+       '<td class="num">'+nfmt(o.pos)+'</td><td class="num">'+(o.singles?money(o.sval):'—')+'</td><td class="num">'+(o.obl>0?money(o.obl):'$0')+'</td><td class="num" data-tip="'+esc(Array.from(o.depts).sort().join(', '))+'">'+o.depts.size+'</td><td class="num">'+nfmt(o.seats)+'</td><td class="nw">'+esc(o.lastL)+'</td>'+
+       (function(r){return '<td class="nw">'+(r&&r.website?'<a href="'+esc(r.website)+'" target="_blank" rel="noopener">'+esc(r.domain||r.website)+'</a>':'—')+'</td><td class="mid">'+esc(r&&r.entry_model||'—')+'</td><td class="nw">'+(r?'<span class="pill ren">Researched</span>':'<span class="pill plain">Not yet</span>')+'</td>'})(RESEARCH[o.name])+'</tr>';
+    if(open)h+='<tr class="detail"><td colspan="16">'+capsJourney(o)+'</td></tr>';
+  });
+  tbl.innerHTML=h+'</tbody>';
+  tbl.parentNode.style.setProperty('--regw',tbl.parentNode.clientWidth+'px');
+  if(!S.capsAll)pg.innerHTML=list.length>CAPS_N?'<span>Top '+CAPS_N+' of '+nfmt(list.length)+'</span><span class="btns"><button class="btn" type="button" id="caps-show-all">Show all '+nfmt(list.length)+'</button></span>':'<span>'+nfmt(list.length)+' companies</span>';
+  else pager(pg,S.capsPage,list.length,PAGE,'caps','<button class="btn" type="button" id="caps-show-top">Back to top 30</button>');
+  renderCapsStrategy(list);
+}
+function countBars(el,list,key,tipWord){
+  var m={};list.forEach(function(o){var k=o[key];m[k]=(m[k]||0)+1});
+  var rows=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return {label:k,total:m[k],end:nfmt(m[k])+' ('+Math.round(100*m[k]/list.length)+'%)',segs:[{v:m[k]}],tip:k+'\n'+nfmt(m[k])+' of '+nfmt(list.length)+' '+tipWord}});
+  if(!rows.length){el.innerHTML='<div class="empty">No companies in this cohort.</div>';return}
+  bars(el,rows);
+}
+function renderCapsDept(list){
+  var el=$('#caps-dept');
+  if(S.capsDeptMode==='count'){$('#caps-dept-hint').textContent='Department of the entry contract (raw count).';countBars(el,list,'firstDept','companies entered here');return}
+  /* denominator: every contract (any company, any size) that started in the same window, by department */
+  var tot={},ent={};
+  C.forEach(function(c){if(c.award_t!=null&&c.award_t>=S.capsWin[0]&&c.award_t<S.capsWin[1]&&c.award_type!=='Schedule'&&c.award_type!=='GWAC')tot[c.department]=(tot[c.department]||0)+1});
+  list.forEach(function(o){ent[o.firstDept]=(ent[o.firstDept]||0)+1});
+  var all=Object.keys(tot).reduce(function(a,k){return a+tot[k]},0);
+  $('#caps-dept-hint').textContent='Entries by first-time small firms as a share of every $1M+ IT contract the department awarded in the window ('+nfmt(list.length)+' of '+nfmt(all)+' overall, '+(100*list.length/(all||1)).toFixed(1)+'%). A high share means the door is relatively open; a low share means the department awards a lot but rarely to newcomers.';
+  var rows=Object.keys(tot).filter(function(k){return tot[k]>=10}).map(function(k){var e=ent[k]||0,r=e/tot[k];return {label:k,total:r,end:(100*r).toFixed(1)+'% ('+nfmt(e)+' of '+nfmt(tot[k])+')',segs:[{v:r}],tip:k+'\n'+nfmt(e)+' first-time small-firm entries\n'+nfmt(tot[k])+' contracts awarded in the window\n'+(100*r).toFixed(1)+'% entry share'}}).sort(function(a,b){return b.total-a.total});
+  if(!rows.length){el.innerHTML='<div class="empty">No companies in this cohort.</div>';return}
+  bars(el,rows);
+}
+function median(xs){if(!xs.length)return null;xs=xs.slice().sort(function(a,b){return a-b});var i=Math.floor(xs.length/2);return xs.length%2?xs[i]:(xs[i-1]+xs[i])/2}
+function renderCapsStrategy(list){
+  $('#caps-strat-hint').textContent='Patterns across the '+nfmt(list.length)+' companies in the current cohort view (every row, not just the top 30).';
+  countBars($('#caps-route'),list,'route','companies entered this way');
+  renderCapsDept(list);
+  heat($('#caps-heat'),list,function(o){return o.firstDept},function(o){return o.firstSvc},function(acc,o){acc.n++;acc.v+=(o.first.multi?0:(o.first.value_usd||0));acc.o+=(o.first.earned||0)},S.capsHeatMetric,'No companies in this cohort.');
+  countBars($('#caps-type'),list,'firstType','companies entered with this');
+  countBars($('#caps-svc'),list,'firstSvc','companies entered doing this');
+  if(!list.length){$('#caps-facts').innerHTML='';return}
+  var second=list.filter(function(o){return o.toSecond!=null}),med=median(second.map(function(o){return o.toSecond})),
+      multi=list.filter(function(o){return o.pos>1}).length,seat=list.filter(function(o){return o.seats>0}).length,
+      sole=list.filter(function(o){return /sole/i.test(o.route)}).length,setas=list.filter(function(o){return /set-aside|8\(a\)|Indian/.test(o.route)}).length,
+      sameDept=list.filter(function(o){return o.awards[1]&&o.awards[1].c.department===o.firstDept}).length,
+      firstTO=list.filter(function(o){return /Task order|BPA call/.test(o.firstType)}).length,
+      medFirst=median(list.filter(function(o){return !o.first.multi}).map(function(o){return o.first.value_usd||0}));
+  var facts=[
+    nfmt(setas)+' of '+nfmt(list.length)+' ('+Math.round(100*setas/list.length)+'%) got in through a small-business set-aside of some kind; '+nfmt(sole)+' ('+Math.round(100*sole/list.length)+'%) got in sole-source.',
+    nfmt(firstTO)+' ('+Math.round(100*firstTO/list.length)+'%) entered on a task order or BPA call, i.e. under a vehicle someone else already held, rather than a stand-alone contract.',
+    'The typical first single award was '+money(medFirst)+' (median ceiling).',
+    nfmt(multi)+' ('+Math.round(100*multi/list.length)+'%) have won again since; for those, the second win came a median of '+(med==null?'—':med+' months')+' after the first, and '+nfmt(sameDept)+' of '+nfmt(second.length)+' second wins were at the same department as the first.',
+    nfmt(seat)+' ('+Math.round(100*seat/list.length)+'%) now hold at least one seat on a multi-award vehicle.',
+    (function(){var before=list.filter(function(o){return o.ramp&&o.ramp.award_t<o.first.award_t}).length,after=list.filter(function(o){return o.ramp&&o.ramp.award_t>=o.first.award_t}).length;
+      return nfmt(before+after)+' ('+Math.round(100*(before+after)/list.length)+'%) hold a GSA Schedule or GWAC contract: '+nfmt(before)+' got it before their first real win and '+nfmt(after)+' after. A Schedule award by itself is not counted as entry here.'})(),
+    (function(){var tot={},ent={};C.forEach(function(c){if(c.award_t!=null&&c.award_t>=S.capsWin[0]&&c.award_t<S.capsWin[1]&&c.award_type!=='Schedule'&&c.award_type!=='GWAC')tot[c.department]=(tot[c.department]||0)+1});list.forEach(function(o){ent[o.firstDept]=(ent[o.firstDept]||0)+1});
+      var rs=Object.keys(tot).filter(function(k){return tot[k]>=30}).map(function(k){return [k,(ent[k]||0)/tot[k],ent[k]||0,tot[k]]}).sort(function(a,b){return b[1]-a[1]});if(!rs.length)return '';
+      return 'Adjusted for how much each department awards, the most open doors (30+ awards in the window) were '+rs.slice(0,4).map(function(r){return r[0]+' ('+(100*r[1]).toFixed(1)+'%, '+r[2]+' of '+r[3]+')'}).join(', ')+'; the least open were '+rs.slice(-3).reverse().map(function(r){return r[0]+' ('+(100*r[1]).toFixed(1)+'%)'}).join(', ')+'.'})(),
+    'Only contracts of $1M+ are in this data, so a company\'s true first federal work may have been smaller and earlier than shown.'
+  ].filter(Boolean);
+  $('#caps-facts').innerHTML=facts.map(function(f){return '<li style="margin-bottom:6px">'+esc(f)+'</li>'}).join('');
+}
+function exportCapsCSV(){
+  var cols=['rank','name','firstL','firstAgency','firstDept','route','firstType','firstSvc','first_contract','first_value_usd','pos','singles','sval','obl','seats','depts','toSecond_months','lastL','website','domain','background','certifications','previous_work','situation_at_entry','how_they_executed','different_from_caps','caps_takeaway','confidence','sources'];
+  var lines=[cols.join(',')].concat(capsList().map(function(o){var r={rank:o.rank,name:o.name,firstL:o.firstL,firstAgency:o.firstAgency,firstDept:o.firstDept,route:o.route,firstType:o.firstType,firstSvc:o.firstSvc,first_contract:o.first.c.contract,first_value_usd:o.first.value_usd,pos:o.pos,singles:o.singles,sval:Math.round(o.sval),obl:Math.round(o.obl),seats:o.seats,depts:Array.from(o.depts).sort().join('; '),toSecond_months:o.toSecond,lastL:o.lastL},rr=RESEARCH[o.name]||{};['website','domain','background','certifications','previous_work','situation_at_entry','how_they_executed','different_from_caps','caps_takeaway','confidence'].forEach(function(k){r[k]=rr[k]||''});r.sources=(rr.sources||[]).join(' ');return cols.map(function(k){return csvCell(r[k])}).join(',')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='caps_competitor_cohort.csv';document.body.appendChild(a);a.click();a.remove();
+}
+/* ---------- tab 5: federal in action (contacts) ---------- */
+var CONTACTS=J('data-contacts')||[];
+/* priority from the CAPS entry analysis: 1 = open on-ramps / highest newcomer entry share on CAPS-reachable routes */
+var FED_PRI={'DOT':1,'HHS':1,'DoD':1,'VA':2,'Interior':2,'USDA':2,'GSA':2,'Treasury':2,'DHS':3,'DOJ':3,'State':3,'Commerce':3,'NASA':3,'SBA':3};
+var PRI_WHY={1:'Open on-ramps (FAA eFAST, USDA STRATUS) or the highest newcomer entry share among big buyers (Air Force, DLA, DHA, HHS program offices buying off GSA MAS).',
+  2:'Good entry share or vehicle-driven entry (VA TAC vehicles, Interior IBC, Treasury/IRS small-business set-asides, GSA for the MAS itself).',
+  3:'Large buyers with low newcomer entry share: pursue through subcontracting or a JV, not cold.',4:'Small buyers or low entry share; opportunistic only.'};
+CONTACTS.forEach(function(c){c.pri=FED_PRI[c.department]||4});
+var FED_COLS=[{k:'pri',l:'Priority',num:1,cls:'num'},{k:'department',l:'Dept',opts:Array.from(new Set(CONTACTS.map(function(c){return c.department}))).sort()},{k:'agency',l:'Agency'},{k:'office',l:'Office'},
+  {k:'role_type',l:'Type',opts:['OSDBU / small business office','Contracting office','Program / CIO office','Innovation / SBIR office']},{k:'name',l:'Name'},{k:'title',l:'Title'},{k:'email',l:'Email'},{k:'phone',l:'Phone'},{k:'confidence',l:'Confidence',opts:['high','medium','low']},{k:'verified',l:'Verified'}];
+SORT.fed={k:null,d:1};COLF.fed={};
+function fedList(){
+  var l=CONTACTS.filter(function(c){return S.fedPri==='all'||String(c.pri)<=S.fedPri.slice(-1)});
+  l=applyCols(l,'fed',FED_COLS);
+  if(!SORT.fed.k)l=l.slice().sort(function(a,b){return a.pri-b.pri||a.department.localeCompare(b.department)||a.agency.localeCompare(b.agency)||(a.role_type==='OSDBU / small business office'?0:1)-(b.role_type==='OSDBU / small business office'?0:1)});
+  return l;
+}
+function renderFed(){
+  var list=fedList(),tbl=$('#fed'),pg=$('#fed-pager');
+  $('#fed-hint').textContent=nfmt(CONTACTS.length)+' contacts across '+new Set(CONTACTS.map(function(c){return c.department})).size+' departments and agencies'+(list.length!==CONTACTS.length?'; '+nfmt(list.length)+' shown':'')+'. Click a row for how to engage, vehicles and sources. Priority 1 = where the CAPS entry analysis says to start.';
+  if(!list.length){tbl.innerHTML=thead('fed',FED_COLS)+'<tbody><tr><td class="empty" colspan="11">No contacts match.</td></tr></tbody>';pg.innerHTML='';return}
+  var h=thead('fed',FED_COLS)+'<tbody>';
+  list.slice(S.fedPage*PAGE,(S.fedPage+1)*PAGE).forEach(function(c,i){
+    var id=c.department+'|'+c.office+'|'+c.name,open=S.fedOpen===id;
+    h+='<tr class="co'+(open?' open':'')+'" data-fed="'+esc(id)+'" tabindex="0"><td class="num"><span class="pill '+(c.pri===1?'ren':c.pri===2?'plain':'one')+'">P'+c.pri+'</span></td><td class="nw">'+esc(c.department)+'</td><td class="mid">'+esc(c.agency)+'</td><td class="wide"><span class="chev">'+(open?'▾':'▸')+'</span>'+(c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.office)+'</a>':esc(c.office))+'</td><td class="nw">'+esc(c.role_type)+'</td><td class="nw"><b>'+esc(c.name||'—')+'</b></td><td class="mid">'+esc(c.title||'')+'</td><td class="nw">'+(c.email?'<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'—')+'</td><td class="nw">'+esc(c.phone||'—')+'</td><td class="nw">'+esc(c.confidence)+'</td><td class="nw">'+esc(c.verified||'')+'</td></tr>';
+    if(open)h+='<tr class="detail"><td colspan="11"><div class="dwrap"><div class="rgrid">'+
+      '<div class="rrow"><div class="rk">Why this priority</div><div class="rv">'+esc(PRI_WHY[c.pri])+'</div></div>'+
+      '<div class="rrow"><div class="rk">How to engage</div><div class="rv">'+esc(c.engagement||'not found')+'</div></div>'+
+      '<div class="rrow"><div class="rk">Vehicles / on-ramps</div><div class="rv">'+esc(c.vehicles||'not found')+'</div></div>'+
+      (c.notes?'<div class="rrow"><div class="rk">Notes</div><div class="rv">'+esc(c.notes)+'</div></div>':'')+
+      '<div class="rrow"><div class="rk">Sources</div><div class="rv">'+(c.source_urls||[]).map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>'}).join('<br>')+'</div></div></div></div></td></tr>';
+  });
+  tbl.innerHTML=h+'</tbody>';tbl.parentNode.style.setProperty('--regw',tbl.parentNode.clientWidth+'px');
+  pager(pg,S.fedPage,list.length,PAGE,'fed');
+}
+function exportFedCSV(){
+  var cols=['pri','department','agency','office','role_type','name','title','email','phone','url','engagement','vehicles','notes','source_urls','verified','confidence'];
+  var lines=[cols.join(',')].concat(fedList().map(function(c){return cols.map(function(k){var v=c[k];return csvCell(Array.isArray(v)?v.join(' '):v)}).join(',')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='federal_contacts.csv';document.body.appendChild(a);a.click();a.remove();
+}
+/* ---------- orchestration ---------- */
+function renderTab(){
+  TABS.forEach(function(t){$('#tab-'+(t))&&($('#tab-'+t).hidden=t!==S.tab)});
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){var on=b.getAttribute('data-tab')===S.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(S.tab==='competitors'){renderRegister();renderTop()}
+  else if(S.tab==='services'){renderSvc();renderHeat();renderExp();renderContracts();renderRecompete()}
+  else if(S.tab==='small')renderSB();
+  else if(S.tab==='caps')renderCaps();
+  else renderFed();
+}
+function renderAll(){compute();if(S.open&&!COMAP[S.open])S.open=null;renderLede();renderPills();renderKPIs();renderTab()}
+function filtersChanged(){S.regPage=0;S.ctPage=0;S.rcPage=0;S.sbShown=30;writeHash();renderAll()}
+function debounce(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('th[data-sort]');
+  if(t){var tb=t.getAttribute('data-tbl'),k=t.getAttribute('data-sort'),so=SORT[tb];if(so.k===k)so.d=-so.d;else{so.k=k;so.d=(k==='name'||k==='contract'||k==='dept'||k==='department'||k==='service_area'||k==='inc'||k==='note'||k==='role'||k==='firstDept'||k==='route'||k==='firstType'||k==='rank'||k==='pri'||k==='agency'||k==='office'||k==='role_type'||k==='title'||k==='email'||k==='verified')?1:-1}lastFocus=null;rerenderTbl(tb);return}
+  t=ev.target.closest('[data-clearf]');
+  if(t){ev.preventDefault();COLF[t.getAttribute('data-clearf')]={};lastFocus=null;rerenderTbl(t.getAttribute('data-clearf'));return}
+  if(ev.target.closest('.cf'))return;
+  t=ev.target.closest('.pill-btn');
+  if(t){var k=t.getAttribute('data-k')==='d'?S.depts:S.svcs,v=t.getAttribute('data-v');if(!v)k.clear();else if(k.has(v))k.delete(v);else k.add(v);filtersChanged();return}
+  t=ev.target.closest('.tab');if(t){S.tab=t.getAttribute('data-tab');writeHash();renderTab();return}
+  t=ev.target.closest('[data-pg]');
+  if(t){var d=+t.getAttribute('data-d'),key=t.getAttribute('data-pg');
+    if(key==='reg'){S.regPage+=d;S.open=null;renderRegister()}else if(key==='ct'){S.ctPage+=d;renderContracts()}else if(key==='caps'){S.capsPage+=d;S.capsOpen=null;renderCaps()}else if(key==='fed'){S.fedPage+=d;S.fedOpen=null;renderFed()}else{S.rcPage+=d;renderRecompete()}return}
+  if(ev.target.id==='show-all'){S.regAll=true;S.regPage=0;renderRegister();return}
+  if(ev.target.id==='show-top'){S.regAll=false;S.regPage=0;renderRegister();return}
+  if(ev.target.id==='sb-show-more'){S.sbShown+=30;renderSB();return}
+  t=ev.target.closest('.subtab');if(t){S.coTab=t.getAttribute('data-cotab');renderRegister();return}
+  t=ev.target.closest('tr[data-fed]');if(t&&!ev.target.closest('a')){var fid=t.getAttribute('data-fed');S.fedOpen=S.fedOpen===fid?null:fid;renderFed();return}
+  if(ev.target.id==='caps-show-all'){S.capsAll=true;S.capsPage=0;renderCaps();return}
+  if(ev.target.id==='caps-show-top'){S.capsAll=false;S.capsPage=0;renderCaps();return}
+  if(ev.target.closest('.caps-notes'))return;
+  t=ev.target.closest('tr[data-caps]');if(t&&!ev.target.closest('a')){var cn=t.getAttribute('data-caps');S.capsOpen=S.capsOpen===cn?null:cn;renderCaps();return}
+  if(ev.target.closest('a'))return;
+  t=ev.target.closest('tr.co');if(t){var n=t.getAttribute('data-co');S.open=S.open===n?null:n;S.coTab='analysis';renderRegister();return}
+});
+document.addEventListener('keydown',function(ev){if(ev.target.classList&&(ev.target.classList.contains('cf')||ev.target.classList.contains('caps-notes')))return;
+  var tc=ev.target.closest&&ev.target.closest('tr[data-caps]');if(tc&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();var cn=tc.getAttribute('data-caps');S.capsOpen=S.capsOpen===cn?null:cn;renderCaps();return}var t=ev.target.closest&&ev.target.closest('tr.co');if(t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();var n=t.getAttribute('data-co');S.open=S.open===n?null:n;S.coTab='analysis';renderRegister()}});
+$('#reset').addEventListener('click',function(){S.depts.clear();S.svcs.clear();COLF={reg:{},ct:{},rc:{}};filtersChanged()});
+$('#kpi-toggle').addEventListener('click',function(){S.kpiOpen=!S.kpiOpen;renderKPIs()});
+$('#heat-metric').addEventListener('change',function(){S.heatMetric=this.value;renderHeat()});
+$('#caps-dept-mode').addEventListener('change',function(){S.capsDeptMode=this.value;renderCaps()});
+$('#caps-heat-metric').addEventListener('change',function(){S.capsHeatMetric=this.value;renderCaps()});
+$('#exp-toggle').addEventListener('click',function(){S.expMode=S.expMode==='award'?'end':'award';renderExp()});
+$('#co-search').addEventListener('input',debounce(function(){S.q=$('#co-search').value;S.regPage=0;S.open=null;renderRegister()},200));
+$('#co-role').addEventListener('change',function(){S.role=this.value;S.regPage=0;S.open=null;renderRegister()});
+$('#sb-type').addEventListener('change',function(){S.sbType=this.value;S.sbShown=30;renderSB()});
+$('#sb-sort').addEventListener('change',function(){S.sbSort=this.value;S.sbShown=30;renderSB()});
+$('#caps-win').addEventListener('change',function(){S.capsWin=this.value.split(',').map(Number);S.capsPage=0;S.capsOpen=null;S.capsAll=false;renderCaps()});
+$('#caps-entry').addEventListener('change',function(){S.capsEntry=this.value;S.capsPage=0;S.capsOpen=null;S.capsAll=false;renderCaps()});
+$('#caps-csv').addEventListener('click',exportCapsCSV);
+$('#fed-pri').addEventListener('change',function(){S.fedPri=this.value;S.fedPage=0;S.fedOpen=null;renderFed()});
+$('#fed-csv').addEventListener('click',exportFedCSV);
+document.addEventListener('input',function(ev){var el=ev.target;if(el.classList&&el.classList.contains('caps-notes')){try{localStorage.setItem('caps-notes:'+el.getAttribute('data-co'),el.value)}catch(e){}}});
+if(META.artifact)$('#csv').hidden=true;else $('#csv').addEventListener('click',exportCSV);
+window.addEventListener('hashchange',function(){if(location.hash===lastHash)return;readHash();renderAll()});
+window.addEventListener('resize',debounce(function(){if(S.tab==='services')renderExp();else if(S.tab==='competitors')renderRegister();else if(S.tab==='caps')renderCaps();else if(S.tab==='fed')renderFed()},150));
+/* tooltips: hover and tap */
+var tip=$('#tip');
+function showTip(el,x,y){tip.textContent=el.getAttribute('data-tip');tip.hidden=false;var w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,x+12))+'px';tip.style.top=Math.max(8,(y+h+24>window.innerHeight?y-h-12:y+16))+'px'}
+document.addEventListener('mousemove',function(ev){var el=ev.target.closest&&ev.target.closest('[data-tip]');if(el&&el.getAttribute('data-tip'))showTip(el,ev.clientX,ev.clientY);else tip.hidden=true});
+document.addEventListener('touchstart',function(ev){var el=ev.target.closest&&ev.target.closest('[data-tip]');if(el&&el.getAttribute('data-tip')){var p=ev.touches[0];showTip(el,p.clientX,p.clientY)}else tip.hidden=true},{passive:true});
+window.addEventListener('scroll',function(){tip.hidden=true},{passive:true});
+/* method notes */
+$('#method').innerHTML=META.method.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+readHash();renderAll();
+}
+Promise.all([fetch('/api/data').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),fetch('/data/caps_research.json').then(function(r){return r.ok?r.json():[]}).catch(function(){return []}),fetch('/data/contacts.json').then(function(r){return r.ok?r.json():[]}).catch(function(){return []})]).then(function(x){var d=x[0];d.research=x[1];d.contacts=x[2];window.__DATA=d;document.getElementById('loading').remove();boot()}).catch(function(e){document.getElementById('loading').innerHTML='<b>No data yet.</b> Run <code>python3 pull.py</code> first to pull contracts from USAspending.gov, then reload. ('+e+')'});
+</script>
+
+</body></html>
