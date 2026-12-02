@@ -1,0 +1,6 @@
+data/*.csv
+data/*.zip
+data/data.json
+data/pulled.txt
+__pycache__/
+.DS_Store
