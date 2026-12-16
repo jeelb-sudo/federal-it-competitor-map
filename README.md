@@ -27,7 +27,21 @@ On a Mac you can also double-click `run.command`.
 | **CAPS competitor map & Strategy** | Small firms whose first $1M+ win fell in a chosen window with nothing before it (GSA Schedule/GWAC awards count as on-ramps, not entry). Top 30 carry a researched journey report (background, website, certifications, previous work, situation at entry, execution, what differs from CAPS, takeaway, sources). Strategy charts: entry route, entry likelihood by department (entries ÷ all awards), entry contract type, service area, department × service-area of entry contracts. |
 | **Federal in action** | Contact database: OSDBU / small-business offices, contracting offices, CIO/program offices and SBIR offices per agency, with published emails/phones, engagement mechanisms, relevant vehicles and on-ramp status, priority for CAPS, and source URLs. |
 
-Every table sorts by column and has a filter row (numeric filters accept `>=50M`, `<1B`, `10M-100M`).
+The original register tables support column sorting and filter rows (numeric filters accept `>=50M`, `<1B`, `10M-100M`). The agency deep-dive tab has independent scope filters, recipient drilldown, sortable award columns and CSV export.
+
+## Agency wide deep dive analysis
+
+Open `http://localhost:8765/#tab=agency` in the existing dashboard. This tab analyzes DOT, HUD, Interior and DHS using the raw CSVs already downloaded. `agency-deep-dive.html` also opens independently in a current browser: it embeds a compressed snapshot and needs no API connection or local server.
+
+The tab includes legal-recipient award histories, timelines, obligations/current/potential values, service classifications, funding-versus-awarding office analysis, recorded endings in 2023–2026, a 2027 end-date register, acquisition procedures and the existing contact research. RFx release counts and current leadership are explicitly not inferred from award records. Unique solicitation identifiers on awarded records are labeled as a proxy, not notice counts.
+
+The default cohort is award base dates from December 16, 2016 through December 15, 2026. The current source was downloaded December 2, 2026 and retains the original $1M contracts filter and four-NAICS scope. No new API request or additional floor is applied. Contracts/orders and ordering vehicles are separate; no child-order obligations are added to vehicle totals. End dates are recorded dates, not verified historical closures or confirmed recompetes.
+
+“Who is buying” filters the awarding agency/bureau, with a dependent buying-office filter. These remain actual buying offices even when the funding-department attribution is selected. Clicking a contractor name opens the existing Competitors page scoped to the selected agency and buyer filters, using exact award keys to map into its normalized company groups. A scope banner identifies any records that cannot be mapped; no name guessing is used. “Filter awards here” preserves the in-tab drilldown. Linked competitor views survive a reload through the URL context.
+
+The GitHub distribution includes the source template and a small entry page; it does not add the local snapshot or contact dataset to the repository. `server.py` uses `agency_dashboard_patch.py` to integrate the new tab and scoped navigation into the existing repository index at serve time. The patch is validated against the baseline and leaves an already-updated local index unchanged; it makes no network requests or disk writes. After restoring the existing data folder (or performing the normal initial data setup), run `python3 build_agency_deep_dive.py` to generate the embedded standalone snapshot. The original dashboard also needs its existing `data.json` or `data.json.gz`; a repository URL is not a hosted live dashboard.
+
+To rebuild after changing the locally available CSVs, run `python3 build_agency_deep_dive.py`. It writes `data/agency_deep_dive.json` and regenerates the self-contained HTML from `agency-deep-dive.template.html`. The analysis window is fixed in the builder; changing it requires updating those constants and the corresponding UI labels. The generated HTML uses browser gzip-stream support (modern Chrome, Edge, Firefox and Safari).
 
 ## Files
 

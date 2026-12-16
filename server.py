@@ -8,9 +8,13 @@ server.py - Serve the Federal IT Competitor Map locally.
 Serves index.html and the built data (data/data.json) from pull.py.
 Standard library only.
 """
-import argparse, gzip, http.server, os, socketserver, threading, webbrowser
+import argparse, gzip, http.server, importlib.util, os, socketserver, threading, webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Trusted application module; loaded by absolute path so isolated Python works.
+_spec = importlib.util.spec_from_file_location('agency_dashboard_patch', os.path.join(HERE, 'agency_dashboard_patch.py'))
+_agency_patch = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_agency_patch)
 DATA_FILE = os.path.join(HERE, 'data', 'data.json')
 DATA_GZ = DATA_FILE + '.gz'          # a pre-compressed copy works too (what the GitHub repo ships with)
 _cache = {'key': None, 'gz': None}
@@ -48,8 +52,18 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Length', str(len(body)))
             self.send_header('Cache-Control', 'no-cache')
             self.end_headers(); self.wfile.write(body); return
-        if self.path in ('/', ''):
-            self.path = '/index.html'
+        if self.path.split('?')[0] in ('/', '', '/index.html'):
+            with open(os.path.join(HERE, 'index.html'), encoding='utf-8') as f:
+                html = f.read()
+            try:
+                body = _agency_patch.integrate_agency_tab(html).encode('utf-8')
+            except ValueError as e:
+                self.send_error(500, str(e)); return
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'no-cache')
+            self.end_headers(); self.wfile.write(body); return
         return super().do_GET()
 
 class Server(socketserver.ThreadingTCPServer):

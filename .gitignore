@@ -1,6 +1,7 @@
 data/*.csv
 data/*.zip
 data/data.json
+data/agency_deep_dive.json
 data/pulled.txt
 __pycache__/
 .DS_Store
