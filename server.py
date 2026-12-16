@@ -15,6 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location('agency_dashboard_patch', os.path.join(HERE, 'agency_dashboard_patch.py'))
 _agency_patch = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_agency_patch)
+_filter_spec = importlib.util.spec_from_file_location('agency_filter_fix', os.path.join(HERE, 'agency_filter_fix.py'))
+_filter_fix = importlib.util.module_from_spec(_filter_spec)
+_filter_spec.loader.exec_module(_filter_fix)
 DATA_FILE = os.path.join(HERE, 'data', 'data.json')
 DATA_GZ = DATA_FILE + '.gz'          # a pre-compressed copy works too (what the GitHub repo ships with)
 _cache = {'key': None, 'gz': None}
@@ -56,7 +59,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             with open(os.path.join(HERE, 'index.html'), encoding='utf-8') as f:
                 html = f.read()
             try:
-                body = _agency_patch.integrate_agency_tab(html).encode('utf-8')
+                body = _filter_fix.fix_linked_filters(_agency_patch.integrate_agency_tab(html)).encode('utf-8')
             except ValueError as e:
                 self.send_error(500, str(e)); return
             self.send_response(200)
